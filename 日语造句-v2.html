@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>日语造句 · 方块拼句与科学复习</title>
+  <style>
+    :root {
+      --bg-top: #bfd3cd;
+      --bg-mid: #cddcd7;
+      --bg-bot: #dce6e2;
+      --card-bg: rgba(255, 255, 255, 0.56);
+      --card-hover: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(255, 255, 255, 0.55);
+      --surface-soft: rgba(255, 255, 255, 0.56);
+      --surface-input: rgba(255, 255, 255, 0.86);
+      --modal-bg: #e4edea;
+      --tray-bg: rgba(255, 255, 255, 0.38);
+      --slot-border: rgba(31, 41, 38, 0.24);
+      --card-correct: #7bc4a8;
+      --card-correct-text: #10382a;
+      --card-correct-border: #156d50;
+      --card-wrong: #e69d9d;
+      --card-wrong-text: #4a1515;
+      --text-main: #1f2926;
+      --text-sub: #5c6d68;
+      --accent-green: #1f9d74;
+      --accent-green-soft: rgba(31, 157, 116, 0.16);
+      --accent-green-text: #156d50;
+      --accent-red: #d9534f;
+      --accent-red-soft: rgba(217, 83, 79, 0.14);
+      --accent-amber: #d9822b;
+      --accent-blue-bg: rgba(26, 115, 232, 0.14);
+      --accent-blue-text: #1456b8;
+      --divider-color: rgba(0, 0, 0, 0.08);
+      --blur-grad-a: rgba(255, 255, 255, 0.55);
+      --blur-grad-b: rgba(255, 255, 255, 0.18);
+      --overlay-bg: rgba(24, 34, 31, 0.42);
+      --radius-lg: 14px;
+      --key-bg: rgba(31, 41, 38, 0.08);
+      --key-text: #475853;
+    }
+
+    html[data-theme="dark"] {
+      --bg-top: #000000;
+      --bg-mid: #000000;
+      --bg-bot: #000000;
+      --card-bg: #101413;
+      --card-hover: #18201e;
+      --card-border: #232d2a;
+      --surface-soft: #101413;
+      --surface-input: #151b19;
+      --modal-bg: #0c100f;
+      --tray-bg: #090c0b;
+      --slot-border: #2d3b37;
+      --card-correct: #174938;
+      --card-correct-text: #a5f3d0;
+      --card-correct-border: #27a87d;
+      --card-wrong: #4c1d21;
+      --card-wrong-text: #fecaca;
+      --text-main: #edf3f1;
+      --text-sub: #8b9d97;
+      --accent-green: #22b585;
+      --accent-green-soft: rgba(34, 181, 133, 0.18);
+      --accent-green-text: #5ee6b8;
+      --accent-red: #f06a67;
+      --accent-red-soft: rgba(240, 106, 103, 0.16);
+      --accent-amber: #f0a14d;
+      --accent-blue-bg: rgba(96, 165, 250, 0.16);
+      --accent-blue-text: #93c5fd;
+      --divider-color: #1f2926;
+      --blur-grad-a: #1a2220;
+      --blur-grad-b: #0e1312;
+      --overlay-bg: rgba(0, 0, 0, 0.72);
+      --key-bg: rgba(255, 255, 255, 0.08);
+      --key-text: #9ab0a8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 16px 18px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 42px;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .top-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .top-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .progress-text { font-size: 15px; font-weight: 700; color: var(--text-sub); }
+    .stage-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      border: 1px solid var(--card-border);
+      color: var(--text-sub);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .icon-pill-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-pill-btn:hover { background: var(--card-hover); color: var(--text-main); }
+
+    .top-right { display: flex; align-items: center; gap: 2px; }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-sub);
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+      transition: transform 0.12s ease;
+    }
+    .star-btn:active { transform: scale(1.2); }
+    .star-btn.starred { color: #e09f1f; }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 5px 7px;
+      font-size: 13px;
+      color: var(--text-sub);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      position: relative;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: var(--card-hover);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .top-bar { flex-direction: column; align-items: stretch; gap: 6px; }
+      .top-row-main { width: 100%; }
+      .top-right {
+        width: 100%;
+        justify-content: space-between;
+        background: var(--tray-bg);
+        border: 1px solid var(--card-border);
+        padding: 3px 4px;
+        border-radius: 10px;
+      }
+      .nav-tab { flex: 1; text-align: center; padding: 5px 2px; font-size: 12.5px; }
+    }
+
+    .due-badge {
+      display: inline-block;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 10px;
+      padding: 0 4px;
+      border-radius: 99px;
+      margin-left: 2px;
+      vertical-align: top;
+    }
+
+    .view-container { display: none; flex: 1; flex-direction: column; }
+    .view-container.active { display: flex; }
+
+    .deck-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-select {
+      background: var(--surface-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .session-limit-box { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-sub); }
+    .session-limit-box input {
+      width: 44px;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 4px;
+      background: var(--surface-input);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .mini-btn {
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { opacity: 0.88; }
+
+    .card-stage { flex: 1; display: flex; flex-direction: column; }
+    .sentence-hero { margin: 6px 0 10px; text-align: center; }
+    .target-badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      border: 1px solid var(--card-border);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .zh-prompt {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      word-break: break-word;
+      padding: 0 4px;
+    }
+
+    .sub-prompt-tip { font-size: 12.5px; color: var(--text-sub); margin: 6px 0 4px; }
+
+    /* Answer slots area */
+    .slot-tray {
+      background: var(--tray-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      min-height: 102px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 6px 0 12px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .slot-tray.state-correct { border-color: var(--card-correct-border); background: var(--accent-green-soft); }
+    .slot-tray.state-wrong { border-color: var(--accent-red); }
+
+    .slot-box {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--slot-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-sub);
+      user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--accent-green);
+      background: var(--card-hover);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .slot-box.filled:active { transform: scale(0.95); }
+    .slot-box.correct {
+      border-color: var(--card-correct-border);
+      background: var(--card-correct);
+      color: var(--card-correct-text);
+    }
+    .slot-box.wrong {
+      border-color: var(--accent-red);
+      background: var(--card-wrong);
+      color: var(--card-wrong-text);
+    }
+
+    /* Word chunk pool */
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: auto 0;
+      padding: 6px 0 4px;
+    }
+    .chunk-btn {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      min-width: 50px;
+      min-height: 46px;
+      padding: 11px 14px 7px 14px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
+      font-family: inherit;
+    }
+    .chunk-btn:hover { background: var(--card-hover); border-color: var(--accent-green); }
+    .chunk-btn:active { transform: scale(0.96); }
+    .chunk-btn.used {
+      opacity: 0.2;
+      pointer-events: none;
+      border-style: dashed;
+    }
+    .chunk-hotkey {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 1px 3px;
+      border-radius: 4px;
+      background: var(--key-bg);
+      color: var(--key-text);
+      pointer-events: none;
+    }
+
+    .blur-box { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .blur-bar {
+      height: 24px;
+      border-radius: 7px;
+      width: 74%;
+      background: linear-gradient(90deg, var(--blur-grad-a) 0%, var(--blur-grad-b) 100%);
+      margin: 0 auto;
+    }
+    .blur-bar.short { width: 52%; }
+
+    .context-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .jp-answer-line {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--accent-green);
+      word-break: break-word;
+      margin-bottom: 8px;
+    }
+    .jp-answer-line.wrong-color { color: var(--accent-red); }
+    .jp-chunks-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .jp-chunk-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-input);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+    .jp-kana-line {
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .jp-note-line {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--divider-color);
+      line-height: 1.55;
+    }
+
+    .bottom-bar {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bottom-action {
+      flex: 1;
+      min-height: 50px;
+      background: none;
+      border: none;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+    .bottom-action:hover:not(:disabled) { background: var(--tray-bg); }
+    .bottom-action:active:not(:disabled) { opacity: 0.7; transform: scale(0.98); }
+    .bottom-action:disabled { opacity: 0.35; cursor: not-allowed; }
+    .bottom-action .sub-hint { font-size: 11px; font-weight: 500; color: var(--text-sub); }
+    .bottom-action .indicator { width: 16px; height: 3.5px; border-radius: 99px; }
+    .indicator.green { background: var(--accent-green); }
+    .indicator.red { background: var(--accent-red); }
+    .indicator.muted { background: var(--text-sub); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .schedule-list { display: flex; flex-direction: column; gap: 6px; max-height: 55vh; overflow-y: auto; }
+    .schedule-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .due-tag-ready { color: var(--accent-red); font-weight: 700; white-space: nowrap; }
+    .due-tag-wait { color: var(--accent-green-text); font-weight: 600; white-space: nowrap; }
+
+    .stat-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stat-section-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
+    .donut-row { display: flex; align-items: center; gap: 18px; }
+    .donut-legend { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .bar-chart-wrap { width: 100%; overflow-x: auto; }
+
+    .starred-list { display: flex; flex-direction: column; gap: 10px; max-height: 64vh; overflow-y: auto; }
+    .starred-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .starred-item-main { font-size: 15px; line-height: 1.5; word-break: break-word; }
+    .starred-item-sub { font-size: 13px; color: var(--text-sub); margin-top: 4px; word-break: break-word; }
+    .card-status-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .filter-bar { display: flex; gap: 8px; }
+    .filter-bar input { flex: 1; }
+
+    .glass-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .btn-group-inline, .btn-group-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-group-row > button { flex: 1; }
+    .panel-title { font-size: 17px; font-weight: 700; }
+    .panel-subtitle { font-size: 15px; font-weight: 600; }
+    .hint-text { font-size: 12px; color: var(--text-sub); line-height: 1.55; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 460px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text-sub); }
+    .form-control {
+      background: var(--surface-input);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--accent-green); }
+    .mono-text { font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.5; }
+    .delimiter-row { display: flex; gap: 6px; }
+
+    .example-box {
+      background: var(--accent-green-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .example-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--accent-green-text); gap: 8px; flex-wrap: wrap; }
+    .field-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .field-tag { background: var(--surface-input); padding: 2px 6px; border-radius: 5px; font-size: 11px; color: var(--text-main); }
+    .rule-guide {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: var(--surface-input);
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--card-border);
+    }
+    .rule-good { color: var(--accent-green-text); font-weight: 600; }
+    .rule-bad { color: var(--accent-red); font-weight: 600; }
+    .example-code { background: var(--surface-input); padding: 8px; border-radius: 6px; font-size: 11.5px; overflow-x: auto; white-space: pre; color: var(--text-main); line-height: 1.55; }
+
+    .preview-wrapper { border-radius: 10px; background: var(--surface-input); padding: 8px; border: 1px solid var(--card-border); }
+    .table-scroll { overflow-x: auto; margin-top: 6px; }
+    .preview-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .preview-table th, .preview-table td { border-bottom: 1px solid var(--divider-color); padding: 6px 7px; text-align: left; vertical-align: top; white-space: nowrap; }
+    .preview-table tr.row-error { background: var(--accent-red-soft); color: var(--accent-red); }
+    .preview-pills { display: flex; flex-wrap: wrap; gap: 3px; min-width: 180px; white-space: normal; }
+    .preview-pill {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+      font-weight: 600;
+    }
+
+    .primary-action-btn {
+      background: var(--accent-green);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-action-btn:hover { opacity: 0.92; }
+    .secondary-btn {
+      background: var(--surface-input);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stages-config-list { display: flex; flex-direction: column; gap: 8px; }
+    .stage-config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-input);
+      border: 1px solid var(--card-border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .divider { border: none; border-top: 1px solid var(--divider-color); margin: 4px 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-row-main">
+        <div class="top-left">
+          <span id="progress-counter" class="progress-text">0/15</span>
+          <span id="stage-badge" class="stage-pill">第1阶</span>
+          <button id="btn-theme-toggle" class="icon-pill-btn" title="切换深浅配色">深色</button>
+          <button id="btn-fullscreen" class="icon-pill-btn" title="切换全屏">全屏</button>
+        </div>
+        <button id="btn-star-card" class="star-btn" title="收藏当前卡片">☆</button>
+      </div>
+      <div class="top-right">
+        <button class="nav-tab active" data-view="study">新学</button>
+        <button class="nav-tab" data-view="review">复习<span id="due-badge" class="due-badge hidden">0</span></button>
+        <button class="nav-tab" data-view="all">全部</button>
+        <button class="nav-tab" data-view="starred">收藏</button>
+        <button class="nav-tab" data-view="import">导入</button>
+        <button class="nav-tab" data-view="settings">设置</button>
+      </div>
+    </header>
+
+    <main id="view-study" class="view-container active">
+      <div class="deck-bar">
+        <select id="select-subdeck" class="pill-select"></select>
+        <div class="session-limit-box">
+          <span>新学</span>
+          <input id="input-session-size" type="number" min="1" max="100" value="15" />
+          <span>张</span>
+          <button id="btn-restart-session" class="mini-btn">重新开始</button>
+        </div>
+      </div>
+      <section id="card-stage" class="card-stage"></section>
+      <footer id="bottom-action-bar" class="bottom-bar"></footer>
+    </main>
+
+    <main id="view-review" class="view-container">
+      <div class="deck-bar">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <select id="review-mode-quick" class="pill-select" style="padding:4px 8px; font-size:12px;">
+            <option value="classic">模式一：经典自测</option>
+            <option value="ladder">模式二：延续阶梯</option>
+          </select>
+        </div>
+        <div class="btn-group-inline">
+          <button id="btn-open-monitor" class="mini-btn">排程(<span id="review-pool-count">0</span>)</button>
+          <button id="btn-open-stats" class="mini-btn" style="background:var(--accent-blue-bg);color:var(--accent-blue-text);">统计</button>
+          <button id="btn-simulate-day" class="mini-btn" style="background:rgba(217,130,43,0.18);color:var(--accent-amber);">快进1天</button>
+          <button id="btn-start-review" class="mini-btn">刷新</button>
+        </div>
+      </div>
+      <section id="review-stage" class="card-stage"></section>
+      <footer id="review-bottom-bar" class="bottom-bar"></footer>
+    </main>
+
+    <div id="modal-monitor" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="panel-header-row">
+          <h3 class="panel-title">SM-2 复习算法实时排程监控</h3>
+          <button id="btn-close-monitor" class="mini-btn">关闭</button>
+        </div>
+        <p class="hint-text">展示所有进入科学复习池的句子到期时间与记忆稳定度。</p>
+        <div id="review-schedule-list" class="schedule-list"></div>
+      </div>
+    </div>
+
+    <div id="modal-stats" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="panel-header-row">
+          <h3 class="panel-title">学习与复习统计图表</h3>
+          <button id="btn-close-stats" class="mini-btn">关闭</button>
+        </div>
+        <div id="stats-content-box" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+
+    <div id="modal-edit-card" class="modal-overlay hidden">
+      <div class="modal-card" style="gap: 10px;">
+        <div class="panel-header-row">
+          <h3 class="panel-title">修改造句卡片</h3>
+          <button id="btn-close-edit" class="mini-btn">取消</button>
+        </div>
+        <input type="hidden" id="edit-card-id" />
+        <div class="form-group">
+          <label>所属子集</label>
+          <input id="edit-card-subdeck" type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>中文题面</label>
+          <input id="edit-card-zh" type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>正确词块（每个单词、助词、の、助动词用 / 独立切开）</label>
+          <input id="edit-card-chunks" type="text" class="form-control" placeholder="例如：私/は/毎朝/コーヒー/を/飲み/ます" />
+        </div>
+        <div class="form-group">
+          <label>假名读音（可选）</label>
+          <input id="edit-card-kana" type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>备注 / 解析（可选）</label>
+          <input id="edit-card-note" type="text" class="form-control" />
+        </div>
+        <button id="btn-save-edit" class="primary-action-btn" style="margin-top:8px;">保存修改</button>
+      </div>
+    </div>
+
+    <main id="view-all" class="view-container">
+      <div class="glass-panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">全部卡片 (<span id="all-cards-count">0</span>)</h2>
+        </div>
+        <div class="filter-bar">
+          <select id="all-filter-subdeck" class="form-control"></select>
+          <input id="all-search-input" type="text" class="form-control" placeholder="搜索中文、日语句子、假名或备注..." />
+        </div>
+        <div id="all-cards-list-box" class="starred-list"></div>
+      </div>
+    </main>
+
+    <main id="view-starred" class="view-container">
+      <div id="starred-list-panel" class="glass-panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">已收藏卡片 (<span id="starred-count">0</span>)</h2>
+          <div class="btn-group-inline">
+            <button id="btn-start-starred-sandbox" class="mini-btn" style="background:rgba(224,159,31,0.22);color:#c28714;">专项加强(不计入复习)</button>
+            <button id="btn-export-starred-txt" class="mini-btn">导出TXT</button>
+            <button id="btn-export-starred-json" class="mini-btn">导出JSON</button>
+          </div>
+        </div>
+        <p class="hint-text">点击卡片右上角「☆」即可收藏。「专项加强」仅做二次巩固，不会改动原卡片复习进度。</p>
+        <div id="starred-list-box" class="starred-list"></div>
+      </div>
+
+      <div id="starred-sandbox-panel" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+        <div class="deck-bar">
+          <span class="stage-pill" style="background:rgba(224,159,31,0.22);color:#c28714;">收藏专项加强 · 独立沙盒</span>
+          <button id="btn-exit-starred-sandbox" class="mini-btn">返回收藏列表</button>
+        </div>
+        <section id="starred-sandbox-stage" class="card-stage"></section>
+        <footer id="starred-sandbox-bottom" class="bottom-bar"></footer>
+      </div>
+    </main>
+
+    <main id="view-import" class="view-container">
+      <div class="glass-panel">
+        <h2 class="panel-title">批量导入日语造句卡片</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>1. 卡片组子集名称</label>
+            <input id="imp-subdeck" type="text" class="form-control" value="N5日常造句" />
+          </div>
+          <div class="form-group">
+            <label>2. 列分隔符（字段之间）</label>
+            <div class="delimiter-row">
+              <select id="imp-delimiter-type" class="form-control">
+                <option value="\t">制表符 (Tab / Excel直接粘贴)</option>
+                <option value="|">竖线 ( | )</option>
+                <option value="::">双冒号 ( :: )</option>
+                <option value="custom">自定义符号</option>
+              </select>
+              <input id="imp-custom-delimiter" type="text" class="form-control hidden" placeholder="输入分隔符" maxlength="5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <div class="example-header">
+            <span>切分规范与列顺序（第2列内用 / 切分每个词块）：</span>
+            <button id="btn-fill-example" class="mini-btn">填入示例测试</button>
+          </div>
+          <div id="imp-field-tags" class="field-tags"></div>
+          <div class="rule-guide">
+            <div><span class="rule-good">✅ 正确切分：</span>每个实词、助词（<code>は/が/を/に/へ/で/と/の/て</code>）、助动词（<code>ます/ました/です/ない/ください</code>）全部独立用 <code>/</code> 分开（全角 <code>／</code> 也自动识别），无需句末标点。</div>
+            <div><span class="rule-good">示例：</span><code>昨日/の/夜/テレビ/を/見/ない/で/寝/ました</code>（10格）</div>
+            <div><span class="rule-bad">❌ 避免粘连：</span><code>昨日の夜/テレビを見ないで/寝ました</code>（助词和助动词不要连在前面的词上）</div>
+          </div>
+          <pre id="imp-example-line" class="example-code"></pre>
+        </div>
+
+        <div class="form-group">
+          <label>3. 粘贴卡片文本（每行一张卡片，至少切分为 2 个词块）</label>
+          <textarea id="imp-raw-text" rows="5" class="form-control mono-text" placeholder="在此粘贴多行文本..."></textarea>
+        </div>
+
+        <div id="imp-preview-wrapper" class="preview-wrapper hidden">
+          <div class="preview-header"><span id="imp-preview-stat" class="hint-text">解析预览</span></div>
+          <div class="table-scroll">
+            <table class="preview-table">
+              <thead><tr id="imp-preview-thead"></tr></thead>
+              <tbody id="imp-preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <button id="btn-submit-import" class="primary-action-btn">确认导入并保存</button>
+      </div>
+    </main>
+
+    <main id="view-settings" class="view-container">
+      <div class="glass-panel">
+        <h2 class="panel-title">自定义记忆阶梯规则</h2>
+        <div class="form-group">
+          <label>新学累计答对目标次数（达成后进入复习池）</label>
+          <input id="set-mastery-target" type="number" min="1" max="8" value="4" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>基础间隔卡片数（第1~3次成功后自动递增）</label>
+          <input id="set-requeue-gap" type="number" min="3" max="10" value="3" class="form-control" />
+        </div>
+        <div id="set-stages-list" class="stages-config-list"></div>
+
+        <hr class="divider" />
+        <h3 class="panel-subtitle">复习模式自定义</h3>
+        <div class="form-group">
+          <label>默认复习模式</label>
+          <select id="set-review-mode" class="form-control">
+            <option value="classic">模式一：经典自测</option>
+            <option value="ladder">模式二：延续阶梯</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>模式二 · 拼句次数</label>
+            <input id="set-rev-choice-count" type="number" min="0" max="8" value="1" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>模式二 · 盲测次数</label>
+            <input id="set-rev-blur-count" type="number" min="0" max="8" value="1" class="form-control" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <h3 class="panel-subtitle">界面外观</h3>
+        <div class="form-group">
+          <label>配色主题（会随备份同步）</label>
+          <select id="set-theme" class="form-control">
+            <option value="light">浅雾绿（母版原配色）</option>
+            <option value="dark">纯黑 OLED 深色</option>
+          </select>
+        </div>
+
+        <button id="btn-save-rules" class="primary-action-btn">保存阶梯与界面配置</button>
+
+        <hr class="divider" />
+        <h3 class="panel-subtitle">GitHub 云端全量同步</h3>
+        <p class="hint-text">目标文件：<code>Ankstam/wenyan-anki-vault/data/backup_jp_sentences.txt</code>（含全部卡片、复习进度、阶梯规则与界面设置）</p>
+        <p id="sync-status-text" class="hint-text">最近同步：暂无记录</p>
+        <div class="btn-group-row">
+          <button id="btn-backup-github" class="primary-action-btn">立即全量备份至 GitHub</button>
+          <button id="btn-restore-github" class="secondary-btn" style="background:#d9822b; color:#fff; border:none;">从 GitHub 恢复数据</button>
+        </div>
+        <p class="hint-text">快捷键：拼句中按 <code>1-9</code>、<code>0</code>、<code>Q-Y</code> 依次选方块（选满自动判分），<code>Backspace</code> 撤回；核对页按 <code>Enter</code> / <code>Space</code> 继续；盲测/复习按 <code>Space</code> 显示答案，<code>1</code> 会/熟悉，<code>2</code> 不会/不熟悉。</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const STORAGE_KEYS = {
+        CARDS: "jp_sent_cards_v1",
+        PROGRESS: "jp_sent_progress_v1",
+        RULES: "jp_sent_rules_v1",
+        UI: "jp_sent_ui_v1"
+      };
+      const GITHUB_REPO = "Ankstam/wenyan-anki-vault";
+      const GITHUB_FILE_PATH = "data/backup_jp_sentences.txt";
+      const TILE_HOTKEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "q", "w", "e", "r", "t", "y"];
+
+      const clone = (obj) => JSON.parse(JSON.stringify(obj));
+
+      const escHtml = (str) => String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[m]));
+
+      const splitChunks = (raw) => String(raw || "")
+        .split(/[\/／]/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const utf8ToBase64 = (str) => {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      };
+
+      const base64ToUtf8 = (b64) => {
+        const binary = atob(b64.replace(/\s+/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      };
+
+      const SafeStore = {
+        mem: {},
+        get(key) {
+          try { return localStorage.getItem(key); } catch (_) { return this.mem[key] || null; }
+        },
+        set(key, val) {
+          this.mem[key] = val;
+          try { localStorage.setItem(key, val); } catch (_) {}
+        }
+      };
+
+      const DEFAULT_TEMPLATES = {
+        module_meta: {
+          id: "mod_jp_sentence",
+          name: "日语造句方块模组",
+          fields: [
+            { key: "zh", label: "1.中文题面", required: true, example: "我每天早上喝咖啡" },
+            { key: "chunks", label: "2.逐词切分(/分隔)", required: true, example: "私/は/毎朝/コーヒー/を/飲み/ます" },
+            { key: "kana", label: "3.假名读音(可选)", required: false, example: "わたし は まいあさ コーヒー を のみ ます" },
+            { key: "note", label: "4.备注/解析(可选)", required: false, example: "「は」提示主题，「を」提示宾语，「ます」为礼貌助动词" }
+          ]
+        },
+        templates: {
+          tpl_sentence_puzzle: {
+            name: "拼句 → 核对",
+            steps: [
+              { step_id: 1, type: "sentence_puzzle", sub_prompt: "按顺序点击方块拼句，点满自动检查答案" },
+              { step_id: 2, type: "reveal_card", next_button_text: "核对无误，继续" }
+            ]
+          },
+          tpl_blur_reveal: {
+            name: "盲测回想 → 核对",
+            steps: [
+              { step_id: 1, type: "blur_self_check", sub_prompt: "先在心里或口头造出完整日语句子" },
+              { step_id: 2, type: "reveal_card", next_button_text: "核对无误，继续" }
+            ]
+          }
+        }
+      };
+
+      const DEFAULT_RULES = {
+        default_session_size: 15,
+        requeue_gap: 3,
+        mastery_target: 4,
+        review_mode: "classic",
+        review_choice_count: 1,
+        review_blur_count: 1,
+        stages: [
+          { streak: 0, template_id: "tpl_sentence_puzzle" },
+          { streak: 1, template_id: "tpl_blur_reveal" },
+          { streak: 2, template_id: "tpl_sentence_puzzle" },
+          { streak: 3, template_id: "tpl_blur_reveal" }
+        ]
+      };
+
+      const DEFAULT_UI_SETTINGS = {
+        theme: "light",
+        selectedSubdeck: "__ALL__",
+        sessionSize: 15,
+        reviewModeQuick: "classic",
+        allFilterSubdeck: "__ALL__",
+        importSubdeck: "N5日常造句",
+        importDelimiterType: "\\t",
+        importCustomDelimiter: "",
+        lastSyncedAt: ""
+      };
+
+      const SEED_CARDS = [
+        {
+          id: "jp_sent_001",
+          subdeck: "N5日常造句",
+          zh: "我每天早上喝咖啡",
+          chunks: ["私", "は", "毎朝", "コーヒー", "を", "飲み", "ます"],
+          kana: "わたし は まいあさ コーヒー を のみ ます",
+          note: "「は」提示主题，「を」提示动作宾语，「ます」为礼貌助动词。"
+        },
+        {
+          id: "jp_sent_002",
+          subdeck: "N5日常造句",
+          zh: "明天去图书馆学习",
+          chunks: ["明日", "図書館", "へ", "勉強", "し", "に", "行き", "ます"],
+          kana: "あした としょかん へ べんきょう し に いき ます",
+          note: "「へ」表移动方向，「に」表目的，「し」为する连用形，「ます」表礼貌。"
+        },
+        {
+          id: "jp_sent_003",
+          subdeck: "N5日常造句",
+          zh: "这座公园安静又漂亮",
+          chunks: ["この", "公園", "は", "静か", "で", "きれい", "です"],
+          kana: "この こうえん は しずか で きれい です",
+          note: "连体词「この」独立，な形容词用「で」连接，句尾接助动词「です」。"
+        },
+        {
+          id: "jp_sent_004",
+          subdeck: "N5日常造句",
+          zh: "昨天晚上没看电视就睡了",
+          chunks: ["昨日", "の", "夜", "テレビ", "を", "見", "ない", "で", "寝", "ました"],
+          kana: "きのう の よる テレビ を み ない で ね ました",
+          note: "「の」连接名词，否定助动词「ない」+「で」表“没做……就……”，「ました」表过去礼貌。"
+        },
+        {
+          id: "jp_sent_005",
+          subdeck: "N5日常造句",
+          zh: "我朋友的房间很小",
+          chunks: ["私", "の", "友達", "の", "部屋", "は", "とても", "小さい", "です"],
+          kana: "わたし の ともだち の へや は とても ちいさい です",
+          note: "同一句中的多个「の」各自独立，い形容词后接助动词「です」。"
+        },
+        {
+          id: "jp_sent_006",
+          subdeck: "N5日常造句",
+          zh: "请打开教室的窗户",
+          chunks: ["教室", "の", "窓", "を", "開け", "て", "ください"],
+          kana: "きょうしつ の まど を あけ て ください",
+          note: "「の」连接限定名词，「て」为接续助词，「ください」表礼貌请求。"
+        }
+      ];
+
+      class SM2Scheduler {
+        static schedule(card, isFamiliar) {
+          let reps = card.reps || 0, interval = card.interval_days || 0, ease = card.ease_factor || 2.5;
+          const now = Date.now();
+          if (!isFamiliar) {
+            ease = Math.max(1.3, +(ease - 0.2).toFixed(2));
+            return { reps: 0, interval_days: 0, ease_factor: ease, due_at: 0, nextLabel: "退回新学" };
+          }
+          if (reps === 0) interval = 1;
+          else if (reps === 1) interval = 3;
+          else interval = Math.round(interval * ease);
+          reps += 1;
+          return { reps, interval_days: interval, ease_factor: ease, due_at: now + Math.round(interval * DAY_MS), nextLabel: `${interval}天后` };
+        }
+        static previewNextFamiliar(card) { return this.schedule(card, true).nextLabel; }
+        static isDue(card, now = Date.now()) { return Boolean(card.mastered) && (card.due_at || 0) <= now; }
+      }
+
+      class ApiClient {
+        getRules() {
+          try {
+            const raw = SafeStore.get(STORAGE_KEYS.RULES);
+            if (!raw) return clone(DEFAULT_RULES);
+            const parsed = JSON.parse(raw);
+            parsed.default_session_size = Math.max(1, Math.min(100, parseInt(parsed.default_session_size, 10) || 15));
+            parsed.requeue_gap = Math.max(3, Math.min(10, parseInt(parsed.requeue_gap, 10) || 3));
+            parsed.mastery_target = Math.max(1, Math.min(8, parseInt(parsed.mastery_target, 10) || 4));
+            parsed.review_mode = parsed.review_mode === "ladder" ? "ladder" : "classic";
+            parsed.review_choice_count = typeof parsed.review_choice_count === "number" ? parsed.review_choice_count : 1;
+            parsed.review_blur_count = typeof parsed.review_blur_count === "number" ? parsed.review_blur_count : 1;
+            parsed.stages = (parsed.stages && parsed.stages.length ? parsed.stages : clone(DEFAULT_RULES.stages)).map(s => ({
+              ...s,
+              template_id: DEFAULT_TEMPLATES.templates[s.template_id] ? s.template_id : "tpl_blur_reveal"
+            }));
+            return parsed;
+          } catch (_) { return clone(DEFAULT_RULES); }
+        }
+        saveRules(rules) { SafeStore.set(STORAGE_KEYS.RULES, JSON.stringify(rules)); }
+
+        getUiSettings() {
+          try {
+            const raw = SafeStore.get(STORAGE_KEYS.UI);
+            if (!raw) return clone(DEFAULT_UI_SETTINGS);
+            return { ...clone(DEFAULT_UI_SETTINGS), ...JSON.parse(raw) };
+          } catch (_) { return clone(DEFAULT_UI_SETTINGS); }
+        }
+        saveUiSettings(ui) { SafeStore.set(STORAGE_KEYS.UI, JSON.stringify(ui)); }
+
+        getGithubToken() {
+          const TOKEN_PART1 = "github_pat_11BCAIORQ0a9T5gnkYSGBp";
+          const TOKEN_PART2 = "_IuZZGBDBrk5Wv6wX5A5axNL9jSs6nMADKFhpDYG1UHtYCFQTKVMRgjjuGxU";
+          return TOKEN_PART1 + TOKEN_PART2;
+        }
+
+        isUntouchedLegacySeed(cards) {
+          if (!Array.isArray(cards) || cards.length !== 5) return false;
+          const legacyIds = ["jp_sent_001", "jp_sent_002", "jp_sent_003", "jp_sent_004", "jp_sent_005"];
+          const allLegacy = cards.every((c, idx) => c && c.id === legacyIds[idx]);
+          return allLegacy && Array.isArray(cards[0].chunks) && cards[0].chunks[0] === "私は";
+        }
+
+        async fetchCards() {
+          const raw = SafeStore.get(STORAGE_KEYS.CARDS);
+          let cards = raw ? JSON.parse(raw) : clone(SEED_CARDS);
+          if (!raw || this.isUntouchedLegacySeed(cards)) {
+            cards = clone(SEED_CARDS);
+            SafeStore.set(STORAGE_KEYS.CARDS, JSON.stringify(cards));
+          }
+
+          const progMap = JSON.parse(SafeStore.get(STORAGE_KEYS.PROGRESS) || "{}");
+          return cards.map(c => ({
+            id: c.id,
+            subdeck: c.subdeck || "N5日常造句",
+            zh: c.zh || "",
+            chunks: Array.isArray(c.chunks) ? c.chunks : [],
+            kana: c.kana || "",
+            note: c.note || "",
+            streak: progMap[c.id]?.streak || 0,
+            mastered: progMap[c.id]?.mastered || 0,
+            starred: progMap[c.id]?.starred || 0,
+            reps: progMap[c.id]?.reps || 0,
+            interval_days: progMap[c.id]?.interval_days || 0,
+            ease_factor: progMap[c.id]?.ease_factor || 2.5,
+            due_at: progMap[c.id]?.due_at || 0,
+            lapses: progMap[c.id]?.lapses || 0,
+            correct_count: progMap[c.id]?.correct_count || 0,
+            relearn_priority: progMap[c.id]?.relearn_priority || 0
+          }));
+        }
+
+        savePureCards(pureCards) {
+          SafeStore.set(STORAGE_KEYS.CARDS, JSON.stringify(pureCards));
+        }
+
+        async toggleStar(cardId, starred) {
+          const progMap = JSON.parse(SafeStore.get(STORAGE_KEYS.PROGRESS) || "{}");
+          progMap[cardId] = { ...(progMap[cardId] || {}), starred: starred ? 1 : 0 };
+          SafeStore.set(STORAGE_KEYS.PROGRESS, JSON.stringify(progMap));
+        }
+
+        async importCards(newCards) {
+          const raw = SafeStore.get(STORAGE_KEYS.CARDS);
+          const existing = raw ? JSON.parse(raw) : clone(SEED_CARDS);
+          const mergedMap = new Map(existing.map(c => [c.id, c]));
+          newCards.forEach(c => mergedMap.set(c.id, c));
+          SafeStore.set(STORAGE_KEYS.CARDS, JSON.stringify(Array.from(mergedMap.values())));
+          return { ok: true, imported: newCards.length };
+        }
+
+        async syncProgress(updates, syncGithub = false) {
+          if (updates && updates.length > 0) {
+            const progMap = JSON.parse(SafeStore.get(STORAGE_KEYS.PROGRESS) || "{}");
+            updates.forEach(u => { progMap[u.card_id] = { ...(progMap[u.card_id] || {}), ...u }; });
+            SafeStore.set(STORAGE_KEYS.PROGRESS, JSON.stringify(progMap));
+          }
+          if (syncGithub) return await this.triggerGithubFullBackup();
+          return { ok: true };
+        }
+
+        async triggerGithubFullBackup() {
+          const token = this.getGithubToken();
+          if (!token || token.includes("你的前半段")) return { ok: false, error: "未配置 Token" };
+
+          try {
+            const pureCards = JSON.parse(SafeStore.get(STORAGE_KEYS.CARDS) || JSON.stringify(SEED_CARDS));
+            const progress = JSON.parse(SafeStore.get(STORAGE_KEYS.PROGRESS) || "{}");
+            const rules = this.getRules();
+            const syncedAt = new Date().toISOString();
+            const uiSettings = { ...this.getUiSettings(), lastSyncedAt: syncedAt };
+
+            const payloadObj = {
+              schema: "jp_sentence_backup_v1",
+              exported_at: syncedAt,
+              cards: pureCards,
+              progress,
+              rules,
+              uiSettings
+            };
+
+            const base64Content = utf8ToBase64(JSON.stringify(payloadObj, null, 2));
+            const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+            const headers = {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github.v3+json",
+              "Content-Type": "application/json"
+            };
+
+            let sha = null;
+            const getRes = await fetch(apiUrl, { headers, cache: "no-store" });
+            if (getRes.ok) {
+              const info = await getRes.json();
+              sha = info.sha;
+            } else if (getRes.status !== 404) {
+              throw new Error(`查询云端文件失败 (${getRes.status})`);
+            }
+
+            const body = {
+              message: `Backup sentences: ${new Date().toLocaleString()}`,
+              content: base64Content
+            };
+            if (sha) body.sha = sha;
+
+            const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+            if (!putRes.ok) {
+              let msg = `HTTP ${putRes.status}`;
+              try {
+                const errData = await putRes.json();
+                if (errData.message) msg = errData.message;
+              } catch (_) {}
+              return { ok: false, error: msg };
+            }
+
+            this.saveUiSettings(uiSettings);
+            return { ok: true, syncedAt };
+          } catch (e) {
+            return { ok: false, error: e.message };
+          }
+        }
+
+        async restoreFromGithub() {
+          const token = this.getGithubToken();
+          if (!token || token.includes("你的前半段")) return { ok: false, error: "未配置 Token" };
+
+          try {
+            const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+            const headers = {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github.v3+json"
+            };
+
+            const res = await fetch(apiUrl, { headers, cache: "no-store" });
+            if (res.status === 404) {
+              throw new Error("云端尚无 backup_jp_sentences.txt，请先在一台设备上点击备份");
+            }
+            if (!res.ok) throw new Error(`拉取失败 (${res.status})，请检查网络`);
+
+            const fileData = await res.json();
+            const decoded = base64ToUtf8(fileData.content || "");
+            const parsed = JSON.parse(decoded);
+
+            if (!parsed || !Array.isArray(parsed.cards)) {
+              throw new Error("备份文件格式无效");
+            }
+
+            SafeStore.set(STORAGE_KEYS.CARDS, JSON.stringify(parsed.cards));
+            SafeStore.set(STORAGE_KEYS.PROGRESS, JSON.stringify(parsed.progress || {}));
+            if (parsed.rules) this.saveRules(parsed.rules);
+
+            const restoredUi = {
+              ...clone(DEFAULT_UI_SETTINGS),
+              ...(parsed.uiSettings || {}),
+              lastSyncedAt: parsed.exported_at || new Date().toISOString()
+            };
+            this.saveUiSettings(restoredUi);
+
+            return { ok: true, count: parsed.cards.length, rules: this.getRules(), uiSettings: restoredUi };
+          } catch (e) {
+            return { ok: false, error: e.message };
+          }
+        }
+      }
+
+      class StudyEngine {
+        constructor(rules, templatesConfig, isSandbox = false) {
+          this.rules = rules;
+          this.templates = templatesConfig.templates;
+          this.isSandbox = isSandbox;
+          this.mode = "study";
+          this.queue = [];
+          this.totalTarget = 0;
+          this.completedCount = 0;
+          this.currentCard = null;
+          this.currentStepIndex = 0;
+          this.cardShownAt = Date.now();
+          this.pendingUpdates = [];
+        }
+
+        startStudySession(cardsPool, sessionLimit) {
+          this.mode = "study";
+          if (this.isSandbox) {
+            const cloned = clone(cardsPool).slice(0, sessionLimit);
+            cloned.forEach(c => { c.streak = 0; c.mastered = 0; });
+            this.queue = cloned;
+            this.totalTarget = cloned.length;
+            this.completedCount = 0;
+            this.nextCard();
+            return;
+          }
+          const unmastered = cardsPool.filter(c => !c.mastered);
+          if (unmastered.length === 0) {
+            this.queue = [];
+            this.totalTarget = 0;
+            this.completedCount = 0;
+            this.nextCard();
+            return;
+          }
+          const sorted = [...unmastered].sort((a, b) => (b.relearn_priority || 0) - (a.relearn_priority || 0));
+          this.queue = sorted.slice(0, sessionLimit);
+          this.totalTarget = this.queue.length;
+          this.completedCount = 0;
+          this.nextCard();
+        }
+
+        prependRelearnCard(card) {
+          if (this.mode !== "study") return;
+          this.queue = this.queue.filter(c => c.id !== card.id);
+          if (this.currentCard && this.currentCard.id === card.id) { this.currentStepIndex = 0; return; }
+          if (this.currentCard) this.queue.unshift(this.currentCard);
+          else this.totalTarget += 1;
+          this.currentCard = card;
+          this.currentStepIndex = 0;
+          this.cardShownAt = Date.now();
+        }
+
+        startReviewSession(allCards) {
+          this.mode = "review";
+          const now = Date.now();
+          const dueCards = allCards.filter(c => SM2Scheduler.isDue(c, now)).sort((a, b) => (a.due_at || 0) - (b.due_at || 0));
+          dueCards.forEach(c => { c._revStreak = 0; });
+          this.queue = dueCards;
+          this.totalTarget = dueCards.length;
+          this.completedCount = 0;
+          this.nextCard();
+        }
+
+        nextCard() {
+          if (this.queue.length === 0) { this.currentCard = null; return null; }
+          this.currentCard = this.queue.shift();
+          this.currentStepIndex = 0;
+          this.cardShownAt = Date.now();
+          return this.currentCard;
+        }
+
+        getReviewLadderCounts() {
+          let cCount = Math.max(0, parseInt(this.rules.review_choice_count, 10) || 0);
+          let bCount = Math.max(0, parseInt(this.rules.review_blur_count, 10) || 0);
+          if (cCount === 0 && bCount === 0) bCount = 1;
+          return { cCount, bCount, total: cCount + bCount };
+        }
+
+        getActiveStageConfig() {
+          if (!this.currentCard) return null;
+          if (this.mode === "review") {
+            if (this.rules.review_mode === "ladder") {
+              const { cCount, total } = this.getReviewLadderCounts();
+              const revStreak = this.currentCard._revStreak || 0;
+              const tpl = revStreak < cCount ? this.templates.tpl_sentence_puzzle : this.templates.tpl_blur_reveal;
+              return {
+                streak: revStreak,
+                stageLabel: `复习巩固 (${revStreak}/${total})`,
+                template: tpl,
+                step: tpl.steps[this.currentStepIndex],
+                isLastStep: this.currentStepIndex >= tpl.steps.length - 1
+              };
+            }
+            return {
+              streak: this.currentCard.reps || 0,
+              stageLabel: `复习 · 第${(this.currentCard.reps || 0) + 1}轮`,
+              step: { type: "sm2_review", sub_prompt: "先在心里造出日语句子，再核对答案" },
+              isLastStep: true
+            };
+          }
+          const streak = this.currentCard.streak || 0;
+          const stages = this.rules.stages || [];
+          const found = stages.find(s => s.streak === streak) || stages[stages.length - 1];
+          const tpl = this.templates[found.template_id] || Object.values(this.templates)[0];
+          return {
+            streak,
+            stageLabel: `${this.isSandbox ? "加强" : "第"}${streak + 1}阶 (${streak}/${this.rules.mastery_target})`,
+            template: tpl,
+            step: tpl.steps[this.currentStepIndex],
+            isLastStep: this.currentStepIndex >= tpl.steps.length - 1
+          };
+        }
+
+        advanceStep() { this.currentStepIndex += 1; }
+
+        computeRequeueGap(card, currentStreakValue) {
+          const baseGap = Math.max(3, this.rules.requeue_gap || 3);
+          const streakOffset = Math.max(0, (currentStreakValue || 1) - 1);
+          let gap = Math.min(baseGap + 2, baseGap + streakOffset);
+          const elapsedMs = Date.now() - (this.cardShownAt || Date.now());
+          const likelyToForget = (card._sessionLapses || 0) > 0 || elapsedMs > 15000;
+          if (likelyToForget) gap = Math.max(3, gap - 1);
+          return gap;
+        }
+
+        recordCardSuccess() {
+          const card = this.currentCard;
+          if (this.mode === "review" && this.rules.review_mode === "ladder") {
+            const { total } = this.getReviewLadderCounts();
+            card._revStreak = (card._revStreak || 0) + 1;
+            card.correct_count = (card.correct_count || 0) + 1;
+            if (card._revStreak >= total) {
+              Object.assign(card, { mastered: 1, relearn_priority: 0, ...SM2Scheduler.schedule(card, true) });
+              this.completedCount += 1;
+              this.pendingUpdates.push({
+                card_id: card.id, streak: card.streak || this.rules.mastery_target, mastered: 1,
+                correct_count: card.correct_count, reps: card.reps, interval_days: card.interval_days,
+                ease_factor: card.ease_factor, due_at: card.due_at
+              });
+            } else {
+              this.queue.splice(Math.min(this.computeRequeueGap(card, card._revStreak), this.queue.length), 0, card);
+            }
+            return this.nextCard();
+          }
+
+          card.streak = (card.streak || 0) + 1;
+          if (!this.isSandbox) card.correct_count = (card.correct_count || 0) + 1;
+
+          if (card.streak >= this.rules.mastery_target) {
+            this.completedCount += 1;
+            if (!this.isSandbox) {
+              Object.assign(card, { mastered: 1, relearn_priority: 0, ...SM2Scheduler.schedule(card, true) });
+              this.pendingUpdates.push({
+                card_id: card.id, streak: card.streak, mastered: 1,
+                correct_count: card.correct_count, reps: card.reps, interval_days: card.interval_days,
+                ease_factor: card.ease_factor, due_at: card.due_at
+              });
+            }
+          } else {
+            this.queue.splice(Math.min(this.computeRequeueGap(card, card.streak), this.queue.length), 0, card);
+            if (!this.isSandbox) {
+              this.pendingUpdates.push({ card_id: card.id, streak: card.streak, mastered: 0, correct_count: card.correct_count });
+            }
+          }
+          return this.nextCard();
+        }
+
+        recordCardFailure() {
+          const card = this.currentCard;
+          if (this.mode === "review" && this.rules.review_mode === "ladder") {
+            card._revStreak = 0;
+            card._sessionLapses = (card._sessionLapses || 0) + 1;
+            card.lapses = (card.lapses || 0) + 1;
+            card.reps = 0;
+            card.interval_days = 0;
+            card.ease_factor = Math.max(1.3, +((card.ease_factor || 2.5) - 0.2).toFixed(2));
+            card.mastered = 0;
+            card.relearn_priority = Date.now();
+            this.completedCount += 1;
+            this.pendingUpdates.push({
+              card_id: card.id, streak: 0, mastered: 0, lapsed: true, lapses: card.lapses,
+              reps: 0, interval_days: 0, ease_factor: card.ease_factor, due_at: 0, relearn_priority: card.relearn_priority
+            });
+            return this.nextCard();
+          }
+
+          card.streak = 0;
+          card.mastered = 0;
+          card._sessionLapses = (card._sessionLapses || 0) + 1;
+          card.reps = 0;
+          card.interval_days = 0;
+          card.due_at = 0;
+          card.ease_factor = Math.max(1.3, +((card.ease_factor || 2.5) - 0.2).toFixed(2));
+          if (!this.isSandbox) card.lapses = (card.lapses || 0) + 1;
+
+          this.queue.splice(Math.min(Math.max(3, this.rules.requeue_gap || 3), this.queue.length), 0, card);
+          if (!this.isSandbox) {
+            this.pendingUpdates.push({
+              card_id: card.id, streak: 0, mastered: 0, lapsed: true, lapses: card.lapses,
+              reps: 0, interval_days: 0, due_at: 0, ease_factor: card.ease_factor
+            });
+          }
+          return this.nextCard();
+        }
+
+        recordReviewOutcome(isFamiliar) {
+          const card = this.currentCard;
+          const result = SM2Scheduler.schedule(card, isFamiliar);
+          if (isFamiliar) {
+            Object.assign(card, { mastered: 1, relearn_priority: 0, correct_count: (card.correct_count || 0) + 1, ...result });
+            this.completedCount += 1;
+            this.pendingUpdates.push({
+              card_id: card.id, mastered: 1, lapsed: false, correct_count: card.correct_count,
+              reps: card.reps, interval_days: card.interval_days, ease_factor: card.ease_factor, due_at: card.due_at
+            });
+          } else {
+            Object.assign(card, { streak: 0, mastered: 0, relearn_priority: Date.now(), lapses: (card.lapses || 0) + 1, ...result });
+            this.completedCount += 1;
+            this.pendingUpdates.push({
+              card_id: card.id, streak: 0, mastered: 0, lapsed: true, lapses: card.lapses,
+              reps: 0, interval_days: 0, ease_factor: card.ease_factor, due_at: 0, relearn_priority: card.relearn_priority
+            });
+          }
+          const next = this.nextCard();
+          return { next, demotedCard: isFamiliar ? null : card };
+        }
+
+        flushUpdates() {
+          const c = [...this.pendingUpdates];
+          this.pendingUpdates = [];
+          return c;
+        }
+      }
+
+      class CardRenderer {
+        constructor(stageEl, bottomBarEl, callbacks) {
+          this.stageEl = stageEl;
+          this.bottomBarEl = bottomBarEl;
+          this.callbacks = callbacks;
+          this.shortcutHandler = null;
+        }
+
+        handleKeydown(e) {
+          if (this.shortcutHandler) return this.shortcutHandler(e);
+          return false;
+        }
+
+        renderEmpty(isReview = false, isSandbox = false) {
+          this.shortcutHandler = null;
+          let title = isReview ? "今日到期复习已清空" : "本轮新学已通关";
+          let desc = isReview ? "科学间隔算法已为你安排好下次复习时间。" : "已自动加入复习池，1天后将按遗忘曲线提醒你复习。";
+          if (isSandbox) {
+            title = "收藏专项加强已完成";
+            desc = "本次巩固未对复习算法产生任何影响。";
+          }
+
+          this.stageEl.innerHTML = `<div class="context-card" style="text-align:center; margin-top:40px;"><h3 style="margin-bottom:8px;">${title}</h3><p class="hint-text">${desc}</p></div>`;
+          this.bottomBarEl.innerHTML = isSandbox
+            ? `<button class="bottom-action" id="btn-sandbox-done"><span>返回收藏夹</span><span class="indicator green"></span></button>`
+            : `<button class="bottom-action" id="btn-finish-sync"><span>同步进度至 GitHub</span><span class="indicator green"></span></button>`;
+
+          const syncBtn = this.bottomBarEl.querySelector("#btn-finish-sync");
+          if (syncBtn) {
+            syncBtn.addEventListener("click", async () => {
+              const oldHtml = syncBtn.innerHTML;
+              syncBtn.innerHTML = `<span>正在同步...</span><span class="indicator green"></span>`;
+              const res = await this.callbacks.onManualSync?.();
+              if (res && res.ok === false) {
+                syncBtn.innerHTML = `<span>同步失败</span><span class="sub-hint">${escHtml(res.error || "")}</span><span class="indicator red"></span>`;
+              } else {
+                syncBtn.innerHTML = `<span>已同步</span><span class="indicator green"></span>`;
+              }
+              setTimeout(() => { if (syncBtn.isConnected) syncBtn.innerHTML = oldHtml; }, 2200);
+            });
+          }
+          this.bottomBarEl.querySelector("#btn-sandbox-done")?.addEventListener("click", () => this.callbacks.onSandboxExit?.());
+        }
+
+        renderCard(card, stageInfo) {
+          this.shortcutHandler = null;
+          const step = stageInfo.step;
+          const headerHtml = this.buildSentenceHeader(card, step.sub_prompt);
+          if (step.type === "sm2_review") this.renderSM2Review(card, headerHtml);
+          else if (step.type === "sentence_puzzle") this.renderSentencePuzzle(card, headerHtml);
+          else if (step.type === "blur_self_check") this.renderBlurCheck(card, headerHtml);
+          else if (step.type === "reveal_card") this.renderRevealCard(card, step, headerHtml);
+        }
+
+        buildSentenceHeader(card, subPrompt) {
+          return `
+            <div class="sentence-hero">
+              <span class="target-badge">${escHtml(card.subdeck)} · ${card.chunks.length} 个词块</span>
+              <div class="zh-prompt">${escHtml(card.zh)}</div>
+              ${subPrompt ? `<div class="sub-prompt-tip">${escHtml(subPrompt)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        buildAnswerBlock(card, isWrong = false) {
+          const joined = card.chunks.join("");
+          const pills = card.chunks.map(c => `<span class="jp-chunk-pill">${escHtml(c)}</span>`).join("");
+          return `
+            <div class="context-card" style="text-align:center;">
+              <div class="jp-answer-line ${isWrong ? "wrong-color" : ""}">${escHtml(joined)}</div>
+              <div class="jp-chunks-pills">${pills}</div>
+              ${card.kana ? `<div class="jp-kana-line">${escHtml(card.kana)}</div>` : ""}
+              ${card.note ? `<div class="jp-note-line">${escHtml(card.note)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        shuffleChunks(chunks) {
+          const indexed = chunks.map((text, origIdx) => ({ origIdx, text }));
+          if (indexed.length <= 1) return indexed;
+          const targetStr = chunks.join("\x00");
+          const allSame = chunks.every(c => c === chunks[0]);
+          let attempt = 0;
+          do {
+            for (let i = indexed.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+            }
+            attempt += 1;
+          } while (!allSame && attempt < 10 && indexed.map(x => x.text).join("\x00") === targetStr);
+          return indexed;
+        }
+
+        renderSentencePuzzle(card, headerHtml) {
+          const pool = this.shuffleChunks(card.chunks);
+          const total = pool.length;
+          const placed = []; // pool indices
+          let locked = false;
+
+          const draw = (stateClass = "") => {
+            const slotsHtml = Array.from({ length: total }, (_, i) => {
+              if (i < placed.length) {
+                const item = pool[placed[i]];
+                const extra = stateClass === "correct" ? "correct" : stateClass === "wrong" ? "wrong" : "";
+                return `<div class="slot-box filled ${extra}" data-slot="${i}" title="点击撤回">${escHtml(item.text)}</div>`;
+              }
+              return `<div class="slot-box"></div>`;
+            }).join("");
+
+            const bankHtml = pool.map((item, idx) => {
+              const used = placed.includes(idx);
+              const keyLabel = idx < TILE_HOTKEYS.length ? TILE_HOTKEYS[idx].toUpperCase() : "";
+              const hotkey = keyLabel ? `<span class="chunk-hotkey">${keyLabel}</span>` : "";
+              return `<button type="button" class="chunk-btn ${used ? "used" : ""}" data-pool="${idx}">${hotkey}${escHtml(item.text)}</button>`;
+            }).join("");
+
+            const trayCls = stateClass ? `state-${stateClass}` : "";
+            this.stageEl.innerHTML = `${headerHtml}<div class="slot-tray ${trayCls}">${slotsHtml}</div><div class="tile-bank">${bankHtml}</div>`;
+
+            this.bottomBarEl.innerHTML = `
+              <button type="button" class="bottom-action" id="btn-undo" ${placed.length === 0 || locked ? "disabled" : ""}>
+                <span>撤回</span><span class="sub-hint">Backspace</span><span class="indicator muted"></span>
+              </button>
+              <button type="button" class="bottom-action" id="btn-peek" ${locked ? "disabled" : ""}>
+                <span>看答案</span><span class="sub-hint">重置进度</span><span class="indicator red"></span>
+              </button>
+            `;
+
+            this.stageEl.querySelectorAll(".chunk-btn").forEach(btn => {
+              btn.addEventListener("click", () => {
+                if (locked) return;
+                pickPoolIndex(parseInt(btn.dataset.pool, 10));
+              });
+            });
+
+            this.stageEl.querySelectorAll(".slot-box.filled").forEach(el => {
+              el.addEventListener("click", () => {
+                if (locked) return;
+                const sIdx = parseInt(el.dataset.slot, 10);
+                placed.splice(sIdx, 1);
+                draw();
+              });
+            });
+
+            this.bottomBarEl.querySelector("#btn-undo")?.addEventListener("click", undo);
+            this.bottomBarEl.querySelector("#btn-peek")?.addEventListener("click", peek);
+          };
+
+          const pickPoolIndex = (pIdx) => {
+            if (locked || pIdx < 0 || pIdx >= total || placed.includes(pIdx)) return;
+            placed.push(pIdx);
+            if (placed.length === total) {
+              locked = true;
+              this.shortcutHandler = null;
+              draw();
+              setTimeout(evaluate, 140);
+            } else {
+              draw();
+            }
+          };
+
+          const evaluate = () => {
+            const userStr = placed.map(pIdx => pool[pIdx].text).join("");
+            const targetStr = card.chunks.join("");
+            if (userStr === targetStr) {
+              draw("correct");
+              setTimeout(() => this.callbacks.onStepPass(), 360);
+            } else {
+              draw("wrong");
+              setTimeout(() => this.showFailureReview(card), 620);
+            }
+          };
+
+          const undo = () => {
+            if (locked || placed.length === 0) return;
+            placed.pop();
+            draw();
+          };
+
+          const peek = () => {
+            if (locked) return;
+            locked = true;
+            this.shortcutHandler = null;
+            this.showFailureReview(card);
+          };
+
+          this.shortcutHandler = (e) => {
+            if (locked) return false;
+            const lower = (e.key || "").toLowerCase();
+            const keyIdx = TILE_HOTKEYS.indexOf(lower);
+            if (keyIdx !== -1 && keyIdx < total && !placed.includes(keyIdx)) {
+              e.preventDefault();
+              pickPoolIndex(keyIdx);
+              return true;
+            }
+            if (e.key === "Backspace" || e.key === "Delete") {
+              if (placed.length > 0) {
+                e.preventDefault();
+                undo();
+                return true;
+              }
+            }
+            return false;
+          };
+
+          draw();
+        }
+
+        renderSM2Review(card, headerHtml) {
+          this.stageEl.innerHTML = `${headerHtml}<div class="blur-box"><div class="blur-bar"></div><div class="blur-bar short"></div></div>`;
+          this.bottomBarEl.innerHTML = `<button type="button" class="bottom-action" id="btn-show"><span>显示答案</span><span class="sub-hint">Space / Enter</span><span class="indicator green"></span></button>`;
+
+          const reveal = () => {
+            const nextLabel = SM2Scheduler.previewNextFamiliar(card);
+            this.stageEl.innerHTML = `${this.buildSentenceHeader(card, "核对句意、词块与解析，判断是否熟悉")}${this.buildAnswerBlock(card, false)}`;
+            this.bottomBarEl.innerHTML = `
+              <button type="button" class="bottom-action" id="btn-fam"><span>熟悉</span><span class="sub-hint">${nextLabel} · [1 / Enter]</span><span class="indicator green"></span></button>
+              <button type="button" class="bottom-action" id="btn-unfam"><span>不熟悉</span><span class="sub-hint">退回新学 · [2]</span><span class="indicator red"></span></button>
+            `;
+            const goFam = () => { this.shortcutHandler = null; this.callbacks.onReviewOutcome(true); };
+            const goUnfam = () => { this.shortcutHandler = null; this.callbacks.onReviewOutcome(false); };
+            this.bottomBarEl.querySelector("#btn-fam").addEventListener("click", goFam);
+            this.bottomBarEl.querySelector("#btn-unfam").addEventListener("click", goUnfam);
+            this.shortcutHandler = (e) => {
+              if (e.key === "1" || e.key === "Enter") { e.preventDefault(); goFam(); return true; }
+              if (e.key === "2") { e.preventDefault(); goUnfam(); return true; }
+              return false;
+            };
+          };
+
+          this.bottomBarEl.querySelector("#btn-show").addEventListener("click", reveal);
+          this.shortcutHandler = (e) => {
+            if (e.key === " " || e.key === "Enter") { e.preventDefault(); reveal(); return true; }
+            return false;
+          };
+        }
+
+        renderBlurCheck(card, headerHtml) {
+          this.stageEl.innerHTML = `${headerHtml}<div class="blur-box"><div class="blur-bar"></div><div class="blur-bar short"></div></div>`;
+          this.bottomBarEl.innerHTML = `
+            <button type="button" class="bottom-action" id="btn-know"><span>会造句</span><span class="sub-hint">1 / Enter</span><span class="indicator green"></span></button>
+            <button type="button" class="bottom-action" id="btn-no"><span>不会</span><span class="sub-hint">2</span><span class="indicator red"></span></button>
+          `;
+          const goKnow = () => { this.shortcutHandler = null; this.callbacks.onStepPass(); };
+          const goNo = () => { this.shortcutHandler = null; this.showFailureReview(card); };
+          this.bottomBarEl.querySelector("#btn-know").addEventListener("click", goKnow);
+          this.bottomBarEl.querySelector("#btn-no").addEventListener("click", goNo);
+          this.shortcutHandler = (e) => {
+            if (e.key === "1" || e.key === "Enter" || e.key === " ") { e.preventDefault(); goKnow(); return true; }
+            if (e.key === "2") { e.preventDefault(); goNo(); return true; }
+            return false;
+          };
+        }
+
+        renderRevealCard(card, step, headerHtml) {
+          this.stageEl.innerHTML = `${headerHtml}${this.buildAnswerBlock(card, false)}`;
+          this.bottomBarEl.innerHTML = `<button type="button" class="bottom-action" id="btn-next"><span>${escHtml(step.next_button_text || "下一步")}</span><span class="sub-hint">Enter / Space</span><span class="indicator green"></span></button>`;
+          const goNext = () => { this.shortcutHandler = null; this.callbacks.onStepPass(); };
+          this.bottomBarEl.querySelector("#btn-next").addEventListener("click", goNext);
+          this.shortcutHandler = (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goNext(); return true; }
+            return false;
+          };
+        }
+
+        showFailureReview(card) {
+          this.stageEl.innerHTML = `${this.buildSentenceHeader(card, "已重置本卡进度，稍后将重新测试")}${this.buildAnswerBlock(card, true)}`;
+          this.bottomBarEl.innerHTML = `<button type="button" class="bottom-action" id="btn-ack"><span>下一题</span><span class="sub-hint">Enter / Space</span><span class="indicator green"></span></button>`;
+          const goAck = () => { this.shortcutHandler = null; this.callbacks.onFail(); };
+          this.bottomBarEl.querySelector("#btn-ack").addEventListener("click", goAck);
+          this.shortcutHandler = (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goAck(); return true; }
+            return false;
+          };
+        }
+      }
+
+      class CardImporter {
+        constructor(templatesConfig, apiClient, onImportSuccess, onUiChange) {
+          this.meta = templatesConfig.module_meta;
+          this.api = apiClient;
+          this.onImportSuccess = onImportSuccess;
+          this.onUiChange = onUiChange;
+          this.parsedCards = [];
+          this.bindElements();
+          this.renderModuleExample();
+        }
+
+        bindElements() {
+          this.subdeckEl = document.getElementById("imp-subdeck");
+          this.delimTypeEl = document.getElementById("imp-delimiter-type");
+          this.customDelimEl = document.getElementById("imp-custom-delimiter");
+          this.fieldTagsEl = document.getElementById("imp-field-tags");
+          this.exampleLineEl = document.getElementById("imp-example-line");
+          this.rawTextEl = document.getElementById("imp-raw-text");
+          this.previewWrapEl = document.getElementById("imp-preview-wrapper");
+          this.previewTheadEl = document.getElementById("imp-preview-thead");
+          this.previewTbodyEl = document.getElementById("imp-preview-tbody");
+          this.previewStatEl = document.getElementById("imp-preview-stat");
+
+          this.subdeckEl.addEventListener("input", () => {
+            this.onUiChange?.({ importSubdeck: this.subdeckEl.value.trim() || "N5日常造句" });
+          });
+
+          this.delimTypeEl.addEventListener("change", () => {
+            this.customDelimEl.classList.toggle("hidden", this.delimTypeEl.value !== "custom");
+            this.onUiChange?.({ importDelimiterType: this.delimTypeEl.value });
+            this.renderModuleExample();
+            this.parseInput();
+          });
+
+          this.customDelimEl.addEventListener("input", () => {
+            this.onUiChange?.({ importCustomDelimiter: this.customDelimEl.value });
+            this.renderModuleExample();
+            this.parseInput();
+          });
+
+          document.getElementById("btn-fill-example").addEventListener("click", () => {
+            const sep = this.getDelimiter();
+            const rows = [
+              ["我每天早上喝咖啡", "私/は/毎朝/コーヒー/を/飲み/ます", "わたし は まいあさ コーヒー を のみ ます", "「は」提示主题，「を」提示宾语，「ます」为礼貌助动词"],
+              ["我现在正在学习日语", "私/は/今/日本語/を/勉強/し/て/い/ます", "わたし は いま にほんご を べんきょう し て い ます", "「て+い+ます」表示正在进行的动作"],
+              ["我朋友的房间很小", "私/の/友達/の/部屋/は/とても/小さい/です", "わたし の ともだち の へや は とても ちいさい です", "多个「の」与句尾助动词「です」各自独立"]
+            ];
+            this.rawTextEl.value = rows.map(r => r.join(sep)).join("\n");
+            this.parseInput();
+          });
+
+          this.rawTextEl.addEventListener("input", () => this.parseInput());
+          document.getElementById("btn-submit-import").addEventListener("click", () => this.submit());
+        }
+
+        applyUiSettings(ui) {
+          this.subdeckEl.value = ui.importSubdeck || "N5日常造句";
+          this.delimTypeEl.value = ui.importDelimiterType || "\\t";
+          this.customDelimEl.value = ui.importCustomDelimiter || "";
+          this.customDelimEl.classList.toggle("hidden", this.delimTypeEl.value !== "custom");
+          this.renderModuleExample();
+        }
+
+        getDelimiter() {
+          const val = this.delimTypeEl.value;
+          if (val === "\\t") return "\t";
+          if (val === "custom") return this.customDelimEl.value || "|";
+          return val;
+        }
+
+        renderModuleExample() {
+          const sep = this.getDelimiter();
+          const displaySep = sep === "\t" ? "  [Tab]  " : ` ${sep} `;
+          this.fieldTagsEl.innerHTML = this.meta.fields.map(f => `<span class="field-tag">${escHtml(f.label)}${f.required ? "*" : ""}</span>`).join("");
+          const sampleRows = [
+            ["我每天早上喝咖啡", "私/は/毎朝/コーヒー/を/飲み/ます", "わたし は まいあさ コーヒー を のみ ます", "「は」「を」「ます」全部独立"],
+            ["我朋友的房间很小", "私/の/友達/の/部屋/は/とても/小さい/です", "わたし の ともだち の へや は とても ちいさい です", "每个「の」和「です」都单独成格"]
+          ];
+          this.exampleLineEl.textContent = sampleRows.map(r => r.join(displaySep)).join("\n");
+        }
+
+        parseInput() {
+          const raw = this.rawTextEl.value.trim();
+          if (!raw) {
+            this.previewWrapEl.classList.add("hidden");
+            this.parsedCards = [];
+            return;
+          }
+
+          const sep = this.getDelimiter();
+          const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+          const subdeck = this.subdeckEl.value.trim() || "N5日常造句";
+
+          this.previewTheadEl.innerHTML = `<th>状态</th><th>1.中文题面</th><th>2.切分效果预览（格数）</th><th>3.假名</th><th>4.备注</th>`;
+          this.previewTbodyEl.innerHTML = "";
+          this.parsedCards = [];
+          let errorCount = 0;
+
+          lines.forEach((line, idx) => {
+            const cols = line.split(sep).map(c => c.trim());
+            const [zh, chunksRaw, kana, note] = cols;
+            const chunks = splitChunks(chunksRaw);
+            let statusText = "正常";
+            let isValid = true;
+            if (!zh || chunks.length === 0) {
+              isValid = false;
+              statusText = "缺必填列";
+            } else if (chunks.length < 2) {
+              isValid = false;
+              statusText = "词块<2格，请用/切分";
+            }
+
+            if (!isValid) errorCount += 1;
+            const tr = document.createElement("tr");
+            if (!isValid) tr.className = "row-error";
+            const pillsHtml = chunks.length > 0
+              ? `<div class="preview-pills">${chunks.map(c => `<span class="preview-pill">${escHtml(c)}</span>`).join("")}<span class="hint-text" style="margin-left:4px;">(${chunks.length}格)</span></div>`
+              : "-";
+            tr.innerHTML = `<td>${escHtml(statusText)}</td><td>${escHtml(zh || "-")}</td><td>${pillsHtml}</td><td>${escHtml(kana || "-")}</td><td>${escHtml(note || "-")}</td>`;
+            this.previewTbodyEl.appendChild(tr);
+
+            if (isValid) {
+              this.parsedCards.push({
+                id: `jp_sent_${Date.now()}_${idx}`,
+                subdeck,
+                zh,
+                chunks,
+                kana: kana || "",
+                note: note || ""
+              });
+            }
+          });
+
+          this.previewWrapEl.classList.remove("hidden");
+          this.previewStatEl.textContent = `共解析 ${lines.length} 行：有效 ${this.parsedCards.length} 张，异常 ${errorCount} 行（请核对预览中的切分方块）`;
+        }
+
+        async submit() {
+          if (this.parsedCards.length === 0) { alert("没有可导入的有效卡片！请检查是否用 / 切分至少 2 个词块。"); return; }
+          const subdeck = this.subdeckEl.value.trim() || "N5日常造句";
+          const btn = document.getElementById("btn-submit-import");
+          btn.disabled = true;
+          btn.textContent = "正在保存...";
+
+          try {
+            const res = await this.api.importCards(this.parsedCards);
+            alert(`成功导入 ${res.imported} 张造句卡片！`);
+            this.rawTextEl.value = "";
+            this.previewWrapEl.classList.add("hidden");
+            this.parsedCards = [];
+            this.onImportSuccess?.(subdeck);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "确认导入并保存";
+          }
+        }
+      }
+
+      class App {
+        constructor() {
+          this.api = new ApiClient();
+          this.rules = this.api.getRules();
+          this.ui = this.api.getUiSettings();
+          this.allCards = [];
+          this.activeView = "study";
+          this.isSandboxActive = false;
+
+          this.studyEngine = new StudyEngine(this.rules, DEFAULT_TEMPLATES, false);
+          this.reviewEngine = new StudyEngine(this.rules, DEFAULT_TEMPLATES, false);
+          this.sandboxEngine = new StudyEngine(this.rules, DEFAULT_TEMPLATES, true);
+
+          this.studyRenderer = new CardRenderer(document.getElementById("card-stage"), document.getElementById("bottom-action-bar"), {
+            onStepPass: () => this.handleStepPass(this.studyEngine),
+            onFail: () => this.handleCardFail(this.studyEngine),
+            onManualSync: () => this.syncNow(this.studyEngine, true)
+          });
+          this.reviewRenderer = new CardRenderer(document.getElementById("review-stage"), document.getElementById("review-bottom-bar"), {
+            onReviewOutcome: (f) => this.handleReviewOutcome(f),
+            onStepPass: () => this.handleStepPass(this.reviewEngine),
+            onFail: () => this.handleCardFail(this.reviewEngine),
+            onManualSync: () => this.syncNow(this.reviewEngine, true)
+          });
+          this.sandboxRenderer = new CardRenderer(document.getElementById("starred-sandbox-stage"), document.getElementById("starred-sandbox-bottom"), {
+            onStepPass: () => this.handleStepPass(this.sandboxEngine),
+            onFail: () => this.handleCardFail(this.sandboxEngine),
+            onSandboxExit: () => this.exitSandbox()
+          });
+
+          this.importer = new CardImporter(
+            DEFAULT_TEMPLATES,
+            this.api,
+            async (newSubdeck) => {
+              this.updateUi({ selectedSubdeck: newSubdeck });
+              await this.reloadCards(newSubdeck);
+              this.switchView("study");
+            },
+            (patch) => this.updateUi(patch)
+          );
+
+          this.applyTheme(this.ui.theme);
+          this.importer.applyUiSettings(this.ui);
+          this.bindEvents();
+          this.syncControlsFromState();
+          this.init();
+        }
+
+        updateUi(patch) {
+          this.ui = { ...this.ui, ...patch };
+          this.api.saveUiSettings(this.ui);
+          this.updateSyncStatusText();
+        }
+
+        applyTheme(theme) {
+          const normalized = theme === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", normalized);
+          const btn = document.getElementById("btn-theme-toggle");
+          if (btn) btn.textContent = normalized === "dark" ? "浅色" : "深色";
+          const sel = document.getElementById("set-theme");
+          if (sel) sel.value = normalized;
+        }
+
+        updateSyncStatusText() {
+          const el = document.getElementById("sync-status-text");
+          if (!el) return;
+          if (!this.ui.lastSyncedAt) {
+            el.textContent = "最近同步：暂无记录";
+          } else {
+            const d = new Date(this.ui.lastSyncedAt);
+            el.textContent = `最近同步：${isNaN(d.getTime()) ? this.ui.lastSyncedAt : d.toLocaleString()}`;
+          }
+        }
+
+        syncControlsFromState() {
+          document.getElementById("input-session-size").value = this.ui.sessionSize || this.rules.default_session_size || 15;
+          document.getElementById("review-mode-quick").value = this.rules.review_mode || this.ui.reviewModeQuick || "classic";
+          this.renderSettingsValues();
+          this.updateSyncStatusText();
+        }
+
+        async init() {
+          await this.reloadCards(this.ui.selectedSubdeck);
+        }
+
+        async reloadCards(preferredSubdeck = null) {
+          this.allCards = await this.api.fetchCards();
+          const subdecks = Array.from(new Set(this.allCards.map(c => c.subdeck)));
+
+          const sel = document.getElementById("select-subdeck");
+          sel.innerHTML = `<option value="__ALL__">全部 (${this.allCards.length}张)</option>` +
+            subdecks.map(sd => `<option value="${escHtml(sd)}">${escHtml(sd)}</option>`).join("");
+          const targetStudyDeck = preferredSubdeck && (preferredSubdeck === "__ALL__" || subdecks.includes(preferredSubdeck))
+            ? preferredSubdeck : "__ALL__";
+          sel.value = targetStudyDeck;
+
+          const fSel = document.getElementById("all-filter-subdeck");
+          fSel.innerHTML = `<option value="__ALL__">全部</option>` +
+            subdecks.map(sd => `<option value="${escHtml(sd)}">${escHtml(sd)}</option>`).join("");
+          const targetFilterDeck = this.ui.allFilterSubdeck && (this.ui.allFilterSubdeck === "__ALL__" || subdecks.includes(this.ui.allFilterSubdeck))
+            ? this.ui.allFilterSubdeck : "__ALL__";
+          fSel.value = targetFilterDeck;
+
+          this.updateBadge();
+          this.renderMonitor();
+          this.renderAllList();
+          this.renderStarredList();
+          this.startStudy();
+        }
+
+        updateBadge() {
+          const due = this.allCards.filter(c => SM2Scheduler.isDue(c)).length;
+          const badge = document.getElementById("due-badge");
+          badge.textContent = due;
+          badge.classList.toggle("hidden", due === 0);
+          document.getElementById("review-pool-count").textContent = this.allCards.filter(c => c.mastered).length;
+        }
+
+        renderMonitor() {
+          const list = this.allCards.filter(c => c.mastered).sort((a, b) => (a.due_at || 0) - (b.due_at || 0));
+          document.getElementById("review-schedule-list").innerHTML = list.length === 0
+            ? `<p class="hint-text">暂无复习卡片</p>`
+            : list.map(c => {
+              const isDue = (c.due_at || 0) <= Date.now();
+              return `
+                <div class="schedule-item">
+                  <div>
+                    <strong>${escHtml(c.zh)}</strong>
+                    <div style="color:var(--text-sub); margin-top:2px;">${escHtml(c.chunks.join(""))} · 巩固${c.reps}次 · 间隔${c.interval_days}天</div>
+                  </div>
+                  <div class="${isDue ? "due-tag-ready" : "due-tag-wait"}">${isDue ? "到期可复习" : new Date(c.due_at).toLocaleString()}</div>
+                </div>
+              `;
+            }).join("");
+        }
+
+        renderStats() {
+          const box = document.getElementById("stats-content-box");
+          if (!box) return;
+          const totalCorrect = this.allCards.reduce((sum, c) => sum + (c.correct_count || 0), 0);
+          const totalErrors = this.allCards.reduce((sum, c) => sum + (c.lapses || 0), 0);
+          const totalAttempts = totalCorrect + totalErrors;
+          const accPct = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+          const errPct = totalAttempts > 0 ? 100 - accPct : 0;
+
+          const circumference = 226.2;
+          const accDash = totalAttempts > 0 ? (accPct / 100) * circumference : 0;
+          const now = Date.now();
+
+          const buckets = [
+            { label: "今天", count: 0 },
+            { label: "1天", count: 0 },
+            { label: "2天", count: 0 },
+            { label: "3天", count: 0 },
+            { label: "4天", count: 0 },
+            { label: "5天", count: 0 },
+            { label: "6天", count: 0 },
+            { label: "7天+", count: 0 }
+          ];
+
+          this.allCards.filter(c => Boolean(c.mastered)).forEach(c => {
+            const diffDays = Math.ceil(((c.due_at || 0) - now) / DAY_MS);
+            if (diffDays <= 0) buckets[0].count += 1;
+            else if (diffDays >= 7) buckets[7].count += 1;
+            else buckets[diffDays].count += 1;
+          });
+
+          const maxCount = Math.max(1, ...buckets.map(b => b.count));
+          const topWrongCards = this.allCards.filter(c => (c.lapses || 0) > 0).sort((a, b) => (b.lapses || 0) - (a.lapses || 0)).slice(0, 8);
+          const textMain = getComputedStyle(document.documentElement).getPropertyValue("--text-main").trim() || "#1f2926";
+          const textSub = getComputedStyle(document.documentElement).getPropertyValue("--text-sub").trim() || "#5c6d68";
+          const green = getComputedStyle(document.documentElement).getPropertyValue("--accent-green").trim() || "#1f9d74";
+          const red = getComputedStyle(document.documentElement).getPropertyValue("--accent-red").trim() || "#d9534f";
+
+          box.innerHTML = `
+            <div class="stat-section">
+              <div class="stat-section-title">累计答题正确率与错误率</div>
+              <div class="donut-row">
+                <svg width="92" height="92" viewBox="0 0 92 92">
+                  <circle cx="46" cy="46" r="36" fill="none" stroke="${totalAttempts > 0 ? red : "#5f706b"}" opacity="0.45" stroke-width="11" />
+                  <circle cx="46" cy="46" r="36" fill="none" stroke="${green}" stroke-width="11" stroke-dasharray="${accDash} ${circumference}" transform="rotate(-90 46 46)" stroke-linecap="round" />
+                  <text x="46" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="${textMain}">${accPct}%</text>
+                </svg>
+                <div class="donut-legend">
+                  <div><span class="legend-dot" style="background:${green};"></span>正确率：<strong>${accPct}%</strong>（${totalCorrect} 次）</div>
+                  <div><span class="legend-dot" style="background:${red};"></span>错误率：<strong>${errPct}%</strong>（${totalErrors} 次）</div>
+                  <div class="hint-text">总累计判定：${totalAttempts} 次</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-section">
+              <div class="stat-section-title">未来各天待复习卡片分布</div>
+              <div class="bar-chart-wrap">
+                <svg width="100%" height="135" viewBox="0 0 400 135">
+                  ${buckets.map((b, i) => {
+                    const x = 14 + i * 48;
+                    const barH = Math.round((b.count / maxCount) * 80);
+                    const y = 102 - barH;
+                    const fill = i === 0 && b.count > 0 ? red : green;
+                    return `
+                      <text x="${x + 14}" y="${y - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="${textMain}">${b.count}</text>
+                      <rect x="${x}" y="${y}" width="28" height="${Math.max(3, barH)}" rx="5" fill="${fill}" opacity="0.88" />
+                      <text x="${x + 14}" y="120" text-anchor="middle" font-size="11" fill="${textSub}">${b.label}</text>
+                    `;
+                  }).join("")}
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-section">
+              <div class="stat-section-title">高频常错句子排行</div>
+              ${topWrongCards.length === 0 ? `<p class="hint-text">暂无错题记录，继续保持！</p>` : topWrongCards.map((c, idx) => `
+                <div class="schedule-item">
+                  <div>
+                    <strong>#${idx + 1} ${escHtml(c.zh)}</strong>
+                    <div style="color:var(--text-sub); margin-top:2px;">${escHtml(c.chunks.join(""))}</div>
+                  </div>
+                  <div class="due-tag-ready">错 ${c.lapses} 次</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        startStudy() {
+          const sd = document.getElementById("select-subdeck").value;
+          const lim = Math.max(1, Math.min(100, parseInt(document.getElementById("input-session-size").value, 10) || 15));
+          const pool = sd === "__ALL__" ? this.allCards : this.allCards.filter(c => c.subdeck === sd);
+          this.studyEngine.startStudySession(pool, lim);
+          if (this.activeView === "study") this.refreshUI();
+        }
+
+        startReview() {
+          this.reviewEngine.startReviewSession(this.allCards);
+          this.renderMonitor();
+          if (this.activeView === "review") this.refreshUI();
+        }
+
+        async handleStepPass(engine) {
+          const info = engine.getActiveStageConfig();
+          if (!info) return;
+          if (!info.isLastStep) { engine.advanceStep(); this.refreshUI(); return; }
+          engine.recordCardSuccess();
+          if (!engine.isSandbox) {
+            await this.syncNow(engine, false);
+            this.updateBadge();
+            this.renderMonitor();
+          }
+          this.refreshUI();
+        }
+
+        async handleCardFail(engine) {
+          const failedCard = engine.currentCard;
+          engine.recordCardFailure();
+          if (engine === this.reviewEngine && this.rules.review_mode === "ladder" && failedCard) {
+            this.studyEngine.prependRelearnCard(failedCard);
+          }
+          if (!engine.isSandbox) {
+            await this.syncNow(engine, false);
+            this.updateBadge();
+            this.renderMonitor();
+          }
+          this.refreshUI();
+        }
+
+        async handleReviewOutcome(fam) {
+          const { demotedCard } = this.reviewEngine.recordReviewOutcome(fam);
+          if (demotedCard) this.studyEngine.prependRelearnCard(demotedCard);
+          await this.syncNow(this.reviewEngine, false);
+          this.updateBadge();
+          this.renderMonitor();
+          this.refreshUI();
+        }
+
+        getActiveRenderer() {
+          if (this.activeView === "starred" && this.isSandboxActive) return this.sandboxRenderer;
+          if (this.activeView === "review") return this.reviewRenderer;
+          if (this.activeView === "study") return this.studyRenderer;
+          return null;
+        }
+
+        refreshUI() {
+          const starBtn = document.getElementById("btn-star-card");
+          if (this.activeView === "starred" && this.isSandboxActive) {
+            starBtn.classList.add("hidden");
+            document.getElementById("progress-counter").textContent = `${this.sandboxEngine.completedCount}/${this.sandboxEngine.totalTarget}`;
+            const info = this.sandboxEngine.getActiveStageConfig();
+            if (!info) {
+              document.getElementById("stage-badge").textContent = "完成";
+              this.sandboxRenderer.renderEmpty(false, true);
+              return;
+            }
+            document.getElementById("stage-badge").textContent = info.stageLabel;
+            this.sandboxRenderer.renderCard(this.sandboxEngine.currentCard, info);
+            return;
+          }
+          if (this.activeView !== "study" && this.activeView !== "review") {
+            starBtn.classList.add("hidden");
+            return;
+          }
+
+          const isRev = this.activeView === "review";
+          const eng = isRev ? this.reviewEngine : this.studyEngine;
+          const ren = isRev ? this.reviewRenderer : this.studyRenderer;
+
+          starBtn.classList.remove("hidden");
+          document.getElementById("progress-counter").textContent = `${eng.completedCount}/${eng.totalTarget}`;
+          const info = eng.getActiveStageConfig();
+          if (!info) {
+            document.getElementById("stage-badge").textContent = "空";
+            starBtn.textContent = "☆";
+            starBtn.classList.remove("starred");
+            ren.renderEmpty(isRev, false);
+            return;
+          }
+
+          const card = eng.currentCard;
+          starBtn.textContent = card.starred ? "★" : "☆";
+          starBtn.classList.toggle("starred", Boolean(card.starred));
+          document.getElementById("stage-badge").textContent = info.stageLabel;
+          ren.renderCard(card, info);
+        }
+
+        async syncNow(engine, syncGithub = false) {
+          const ups = engine ? engine.flushUpdates() : [];
+          const res = await this.api.syncProgress(ups, syncGithub);
+          if (syncGithub && res && res.ok && res.syncedAt) {
+            this.ui.lastSyncedAt = res.syncedAt;
+            this.updateSyncStatusText();
+          }
+          return res;
+        }
+
+        renderAllList() {
+          const sd = document.getElementById("all-filter-subdeck").value || "__ALL__";
+          const kw = (document.getElementById("all-search-input").value || "").toLowerCase();
+          const flt = this.allCards.filter(c => {
+            if (sd !== "__ALL__" && c.subdeck !== sd) return false;
+            if (!kw) return true;
+            return `${c.zh} ${c.chunks.join("")} ${c.kana} ${c.note}`.toLowerCase().includes(kw);
+          });
+          document.getElementById("all-cards-count").textContent = flt.length;
+          const box = document.getElementById("all-cards-list-box");
+          if (flt.length === 0) { box.innerHTML = `<p class="hint-text">无匹配卡片</p>`; return; }
+
+          box.innerHTML = flt.map(c => `
+            <div class="starred-item">
+              <div>
+                <div class="starred-item-main"><strong>${escHtml(c.zh)}</strong> <span class="card-status-tag">${c.mastered ? "已通关" : "学习中"}</span></div>
+                <div class="starred-item-sub">${escHtml(c.chunks.join(" / "))}（${c.chunks.length}格 · ${escHtml(c.subdeck)}）</div>
+                ${c.kana ? `<div class="starred-item-sub">${escHtml(c.kana)}</div>` : ""}
+                ${c.note ? `<div class="starred-item-sub">${escHtml(c.note)}</div>` : ""}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+                <button type="button" class="star-btn ${c.starred ? "starred" : ""}" data-star="${escHtml(c.id)}" style="padding:0; font-size:20px;">${c.starred ? "★" : "☆"}</button>
+                <button type="button" class="mini-btn" data-edit="${escHtml(c.id)}" style="padding:2px 6px; font-size:11px; background:var(--accent-blue-bg); color:var(--accent-blue-text);">编辑</button>
+                <button type="button" class="mini-btn" data-del="${escHtml(c.id)}" style="padding:2px 6px; font-size:11px; background:var(--accent-red-soft); color:var(--accent-red);">删除</button>
+              </div>
+            </div>
+          `).join("");
+
+          box.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", async () => {
+            const c = this.allCards.find(x => x.id === b.dataset.star);
+            if (c) {
+              c.starred = c.starred ? 0 : 1;
+              await this.api.toggleStar(c.id, !!c.starred);
+              this.renderAllList();
+              this.renderStarredList();
+            }
+          }));
+          box.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+            if (!confirm("确定删除这张造句卡片吗？")) return;
+            const id = b.dataset.del;
+            const cards = JSON.parse(SafeStore.get(STORAGE_KEYS.CARDS) || "[]").filter(c => c.id !== id);
+            this.api.savePureCards(cards);
+            const prog = JSON.parse(SafeStore.get(STORAGE_KEYS.PROGRESS) || "{}");
+            delete prog[id];
+            SafeStore.set(STORAGE_KEYS.PROGRESS, JSON.stringify(prog));
+            this.reloadCards(document.getElementById("select-subdeck").value);
+          }));
+          box.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => {
+            const c = this.allCards.find(x => x.id === b.dataset.edit);
+            if (!c) return;
+            document.getElementById("edit-card-id").value = c.id;
+            document.getElementById("edit-card-subdeck").value = c.subdeck || "N5日常造句";
+            document.getElementById("edit-card-zh").value = c.zh || "";
+            document.getElementById("edit-card-chunks").value = (c.chunks || []).join("/");
+            document.getElementById("edit-card-kana").value = c.kana || "";
+            document.getElementById("edit-card-note").value = c.note || "";
+            document.getElementById("modal-edit-card").classList.remove("hidden");
+          }));
+        }
+
+        renderStarredList() {
+          const star = this.allCards.filter(c => c.starred);
+          document.getElementById("starred-count").textContent = star.length;
+          const box = document.getElementById("starred-list-box");
+          if (star.length === 0) { box.innerHTML = `<p class="hint-text">暂无收藏</p>`; return; }
+          box.innerHTML = star.map(c => `
+            <div class="starred-item">
+              <div>
+                <div class="starred-item-main"><strong>${escHtml(c.zh)}</strong></div>
+                <div class="starred-item-sub">${escHtml(c.chunks.join(" / "))}${c.kana ? ` ｜ ${escHtml(c.kana)}` : ""}</div>
+              </div>
+              <button type="button" class="mini-btn" data-unstar="${escHtml(c.id)}">取消</button>
+            </div>
+          `).join("");
+          box.querySelectorAll("[data-unstar]").forEach(b => b.addEventListener("click", async () => {
+            const c = this.allCards.find(x => x.id === b.dataset.unstar);
+            if (c) {
+              c.starred = 0;
+              await this.api.toggleStar(c.id, false);
+              this.renderStarredList();
+              this.renderAllList();
+            }
+          }));
+        }
+
+        startSandbox() {
+          const star = this.allCards.filter(c => c.starred);
+          if (star.length === 0) { alert("请先收藏卡片！"); return; }
+          this.isSandboxActive = true;
+          document.getElementById("starred-list-panel").classList.add("hidden");
+          document.getElementById("starred-sandbox-panel").classList.remove("hidden");
+          this.sandboxEngine.startStudySession(star, star.length);
+          this.refreshUI();
+        }
+
+        exitSandbox() {
+          this.isSandboxActive = false;
+          document.getElementById("starred-sandbox-panel").classList.add("hidden");
+          document.getElementById("starred-list-panel").classList.remove("hidden");
+          this.renderStarredList();
+          this.refreshUI();
+        }
+
+        switchView(viewName) {
+          this.activeView = viewName;
+          document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === viewName));
+          document.querySelectorAll(".view-container").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
+          if (viewName === "review") {
+            this.renderMonitor();
+            if (!this.reviewEngine.currentCard) this.startReview();
+            else this.refreshUI();
+          } else if (viewName === "all") {
+            this.renderAllList();
+            this.refreshUI();
+          } else if (viewName === "starred") {
+            if (!this.isSandboxActive) this.renderStarredList();
+            this.refreshUI();
+          } else if (viewName === "settings") {
+            this.syncControlsFromState();
+            this.refreshUI();
+          } else {
+            this.refreshUI();
+          }
+        }
+
+        downloadFile(filename, content, mimeType = "text/plain;charset=utf-8") {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+
+        exportCards(onlyStarred, format) {
+          const list = onlyStarred ? this.allCards.filter(c => Boolean(c.starred)) : this.allCards;
+          if (list.length === 0) { alert("当前没有可导出的卡片！"); return; }
+          const dateStr = new Date().toISOString().slice(0, 10);
+          if (format === "json") {
+            this.downloadFile(`jp-sentences-${onlyStarred ? "starred" : "all"}-${dateStr}.json`, JSON.stringify(list, null, 2), "application/json");
+          } else {
+            const lines = list.map(c => [c.zh, (c.chunks || []).join("/"), c.kana || "", c.note || ""].join("\t"));
+            this.downloadFile(`jp-sentences-${onlyStarred ? "starred" : "all"}-${dateStr}.txt`, lines.join("\n"));
+          }
+        }
+
+        renderStageRows() {
+          const targetIn = document.getElementById("set-mastery-target");
+          const listEl = document.getElementById("set-stages-list");
+          const count = Math.max(1, Math.min(8, parseInt(targetIn.value, 10) || 4));
+          const tplOptions = Object.entries(DEFAULT_TEMPLATES.templates).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
+          listEl.innerHTML = "";
+          for (let i = 0; i < count; i++) {
+            const existingTpl = this.rules.stages[i]?.template_id || (i % 2 === 0 ? "tpl_sentence_puzzle" : "tpl_blur_reveal");
+            const row = document.createElement("div");
+            row.className = "stage-config-row";
+            row.innerHTML = `<span>第 ${i + 1} 阶（累计 ${i} 次时）</span><select class="form-control stage-tpl-select" data-streak="${i}">${tplOptions}</select>`;
+            row.querySelector("select").value = existingTpl;
+            listEl.appendChild(row);
+          }
+        }
+
+        renderSettingsValues() {
+          document.getElementById("set-mastery-target").value = this.rules.mastery_target;
+          document.getElementById("set-requeue-gap").value = Math.max(3, this.rules.requeue_gap || 3);
+          document.getElementById("set-review-mode").value = this.rules.review_mode || "classic";
+          document.getElementById("set-rev-choice-count").value = this.rules.review_choice_count;
+          document.getElementById("set-rev-blur-count").value = this.rules.review_blur_count;
+          document.getElementById("set-theme").value = this.ui.theme === "dark" ? "dark" : "light";
+          this.renderStageRows();
+        }
+
+        bindEvents() {
+          document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => this.switchView(b.dataset.view)));
+
+          document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+            const nextTheme = this.ui.theme === "dark" ? "light" : "dark";
+            this.applyTheme(nextTheme);
+            this.updateUi({ theme: nextTheme });
+          });
+
+          const fsBtn = document.getElementById("btn-fullscreen");
+          fsBtn.addEventListener("click", async () => {
+            try {
+              if (!document.fullscreenElement) { await document.documentElement.requestFullscreen(); fsBtn.textContent = "退出"; }
+              else { await document.exitFullscreen(); fsBtn.textContent = "全屏"; }
+            } catch (_) {}
+          });
+          document.addEventListener("fullscreenchange", () => { fsBtn.textContent = document.fullscreenElement ? "退出" : "全屏"; });
+
+          document.getElementById("btn-star-card").addEventListener("click", async () => {
+            let eng;
+            if (this.activeView === "starred" && this.isSandboxActive) eng = this.sandboxEngine;
+            else if (this.activeView === "review") eng = this.reviewEngine;
+            else eng = this.studyEngine;
+
+            if (!eng.currentCard) return;
+            eng.currentCard.starred = eng.currentCard.starred ? 0 : 1;
+            document.getElementById("btn-star-card").textContent = eng.currentCard.starred ? "★" : "☆";
+            document.getElementById("btn-star-card").classList.toggle("starred", !!eng.currentCard.starred);
+            await this.api.toggleStar(eng.currentCard.id, !!eng.currentCard.starred);
+            this.renderStarredList();
+          });
+
+          document.getElementById("select-subdeck").addEventListener("change", (e) => {
+            this.updateUi({ selectedSubdeck: e.target.value });
+            this.startStudy();
+          });
+
+          document.getElementById("input-session-size").addEventListener("change", (e) => {
+            const val = Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 15));
+            e.target.value = val;
+            this.rules.default_session_size = val;
+            this.api.saveRules(this.rules);
+            this.updateUi({ sessionSize: val });
+          });
+
+          document.getElementById("btn-restart-session").addEventListener("click", () => this.startStudy());
+
+          document.getElementById("review-mode-quick").addEventListener("change", (e) => {
+            const mode = e.target.value === "ladder" ? "ladder" : "classic";
+            this.rules.review_mode = mode;
+            this.api.saveRules(this.rules);
+            this.studyEngine.rules = this.rules;
+            this.reviewEngine.rules = this.rules;
+            this.sandboxEngine.rules = this.rules;
+            document.getElementById("set-review-mode").value = mode;
+            this.updateUi({ reviewModeQuick: mode });
+            if (this.reviewEngine.currentCard) this.refreshUI();
+            else this.startReview();
+          });
+
+          document.getElementById("btn-start-review").addEventListener("click", () => this.startReview());
+
+          document.getElementById("all-filter-subdeck").addEventListener("change", (e) => {
+            this.updateUi({ allFilterSubdeck: e.target.value });
+            this.renderAllList();
+          });
+          document.getElementById("all-search-input").addEventListener("input", () => this.renderAllList());
+
+          document.getElementById("btn-start-starred-sandbox").addEventListener("click", () => this.startSandbox());
+          document.getElementById("btn-exit-starred-sandbox").addEventListener("click", () => this.exitSandbox());
+
+          document.getElementById("btn-open-monitor").addEventListener("click", () => {
+            this.renderMonitor();
+            document.getElementById("modal-monitor").classList.remove("hidden");
+          });
+          document.getElementById("btn-close-monitor").addEventListener("click", () => document.getElementById("modal-monitor").classList.add("hidden"));
+
+          document.getElementById("btn-open-stats").addEventListener("click", () => {
+            this.renderStats();
+            document.getElementById("modal-stats").classList.remove("hidden");
+          });
+          document.getElementById("btn-close-stats").addEventListener("click", () => document.getElementById("modal-stats").classList.add("hidden"));
+
+          document.getElementById("btn-simulate-day").addEventListener("click", async () => {
+            const mastered = this.allCards.filter(c => c.mastered);
+            if (mastered.length === 0) { alert("请先通关至少一张卡片！"); return; }
+            const updates = [];
+            mastered.forEach(c => {
+              c.due_at = (c.due_at || Date.now()) - DAY_MS;
+              updates.push({
+                card_id: c.id, streak: c.streak, mastered: 1, starred: c.starred || 0,
+                lapsed: false, lapses: c.lapses || 0, correct_count: c.correct_count || 0,
+                relearn_priority: 0, reps: c.reps || 0, interval_days: c.interval_days || 0,
+                ease_factor: c.ease_factor || 2.5, due_at: c.due_at
+              });
+            });
+            await this.api.syncProgress(updates, false);
+            this.updateBadge();
+            this.startReview();
+          });
+
+          document.getElementById("btn-close-edit").addEventListener("click", () => document.getElementById("modal-edit-card").classList.add("hidden"));
+          document.getElementById("btn-save-edit").addEventListener("click", () => {
+            const id = document.getElementById("edit-card-id").value;
+            const subdeck = document.getElementById("edit-card-subdeck").value.trim() || "N5日常造句";
+            const zh = document.getElementById("edit-card-zh").value.trim();
+            const chunks = splitChunks(document.getElementById("edit-card-chunks").value.trim());
+            const kana = document.getElementById("edit-card-kana").value.trim();
+            const note = document.getElementById("edit-card-note").value.trim();
+
+            if (!zh || chunks.length < 2) { alert("中文题面不能为空，且正确词块需用 / 切分至少 2 格！"); return; }
+
+            const cards = JSON.parse(SafeStore.get(STORAGE_KEYS.CARDS) || "[]");
+            const sIdx = cards.findIndex(c => c.id === id);
+            if (sIdx > -1) {
+              cards[sIdx] = { ...cards[sIdx], subdeck, zh, chunks, kana, note };
+              this.api.savePureCards(cards);
+            }
+
+            document.getElementById("modal-edit-card").classList.add("hidden");
+            alert("已修改！如需跨设备同步，请到设置里备份至 GitHub。");
+            this.reloadCards(document.getElementById("select-subdeck").value);
+          });
+
+          document.getElementById("btn-export-starred-txt").addEventListener("click", () => this.exportCards(true, "txt"));
+          document.getElementById("btn-export-starred-json").addEventListener("click", () => this.exportCards(true, "json"));
+
+          document.getElementById("set-mastery-target").addEventListener("change", () => this.renderStageRows());
+          document.getElementById("set-theme").addEventListener("change", (e) => {
+            this.applyTheme(e.target.value);
+            this.updateUi({ theme: e.target.value });
+          });
+
+          document.getElementById("btn-save-rules").addEventListener("click", () => {
+            const listEl = document.getElementById("set-stages-list");
+            const selects = listEl.querySelectorAll(".stage-tpl-select");
+            const newStages = Array.from(selects).map(s => ({ streak: parseInt(s.dataset.streak, 10), template_id: s.value }));
+            const revC = Math.max(0, Math.min(8, parseInt(document.getElementById("set-rev-choice-count").value, 10) || 0));
+            let revB = Math.max(0, Math.min(8, parseInt(document.getElementById("set-rev-blur-count").value, 10) || 0));
+            if (revC === 0 && revB === 0) {
+              revB = 1;
+              document.getElementById("set-rev-blur-count").value = 1;
+            }
+            const revMode = document.getElementById("set-review-mode").value === "ladder" ? "ladder" : "classic";
+            const sessionSize = Math.max(1, Math.min(100, parseInt(document.getElementById("input-session-size").value, 10) || 15));
+            const themeVal = document.getElementById("set-theme").value === "dark" ? "dark" : "light";
+
+            this.rules = {
+              default_session_size: sessionSize,
+              requeue_gap: Math.max(3, Math.min(10, parseInt(document.getElementById("set-requeue-gap").value, 10) || 3)),
+              mastery_target: newStages.length,
+              review_mode: revMode,
+              review_choice_count: revC,
+              review_blur_count: revB,
+              stages: newStages
+            };
+            this.api.saveRules(this.rules);
+            this.applyTheme(themeVal);
+            this.updateUi({ theme: themeVal, sessionSize, reviewModeQuick: revMode });
+            this.studyEngine.rules = this.rules;
+            this.reviewEngine.rules = this.rules;
+            this.sandboxEngine.rules = this.rules;
+            document.getElementById("review-mode-quick").value = revMode;
+            this.startStudy();
+            alert("配置已保存！");
+          });
+
+          document.getElementById("btn-backup-github").addEventListener("click", async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.textContent = "正在推送...";
+            const res = await this.api.triggerGithubFullBackup();
+            btn.disabled = false;
+            if (res.ok) {
+              this.ui.lastSyncedAt = res.syncedAt;
+              this.updateSyncStatusText();
+              btn.textContent = "已同步备份";
+            } else {
+              btn.textContent = "备份失败";
+              alert(`备份失败：${res.error || "未知错误"}`);
+            }
+            setTimeout(() => { btn.textContent = "立即全量备份至 GitHub"; }, 2200);
+          });
+
+          document.getElementById("btn-restore-github").addEventListener("click", async (e) => {
+            if (!confirm("警告：从 GitHub 恢复将覆盖当前的本地卡片、学习进度和界面设置，确定继续吗？")) return;
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.textContent = "正在拉取...";
+            try {
+              const res = await this.api.restoreFromGithub();
+              if (res.ok) {
+                this.rules = res.rules;
+                this.ui = res.uiSettings;
+                this.studyEngine.rules = this.rules;
+                this.reviewEngine.rules = this.rules;
+                this.sandboxEngine.rules = this.rules;
+                this.applyTheme(this.ui.theme);
+                this.importer.applyUiSettings(this.ui);
+                this.syncControlsFromState();
+                await this.reloadCards(this.ui.selectedSubdeck);
+                this.reviewEngine.startReviewSession(this.allCards);
+                alert(`成功恢复了 ${res.count} 张造句卡片及全部设置！`);
+                this.switchView("study");
+              } else {
+                alert(`恢复失败：${res.error}`);
+              }
+            } finally {
+              btn.disabled = false;
+              btn.textContent = "从 GitHub 恢复数据";
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.isComposing) return;
+            const openModal = document.querySelector(".modal-overlay:not(.hidden)");
+            if (openModal) {
+              if (e.key === "Escape") openModal.classList.add("hidden");
+              return;
+            }
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+              if (e.key === "Escape") e.target.blur();
+              return;
+            }
+            const renderer = this.getActiveRenderer();
+            if (renderer) renderer.handleKeydown(e);
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => new App());
+    })();
+  </script>
+</body>
+</html>

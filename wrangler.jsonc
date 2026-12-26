@@ -1,7 +1,7 @@
 {
-  "name": "你的项目名",
+  "name": "japanese-sentence",
   "compatibility_date": "2026-12-26",
   "assets": {
-    "directory": "./public"
+    "directory": "."
   }
 }
